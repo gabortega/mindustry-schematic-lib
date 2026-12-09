@@ -1,0 +1,66 @@
+// 7 pyratite mixers (y0-1), each with a blast mixer stacked on top (y2-3) that takes its pyratite directly (1:1).
+// Gap columns of unconfigured unloaders spread lead, sand, coal between pyratite mixers and spores/pyratite between
+// blast mixers. Each input enters from the top through one bridge down a gap column into an end: coal x5, lead x8,
+// sand x11 (pyratite level), spores x14 (blast level). Collectors above the blast mixers run right to one void.
+// @warmup 12000
+schematic
+    name = "Blast Mixer 07x"
+    @pyratite-mixer  at (0, 0)
+    @blast-mixer     at (0, 2)
+    @pyratite-mixer  at (3, 0)
+    @blast-mixer     at (3, 2)
+    @pyratite-mixer  at (6, 0)
+    @blast-mixer     at (6, 2)
+    @pyratite-mixer  at (9, 0)
+    @blast-mixer     at (9, 2)
+    @pyratite-mixer  at (12, 0)
+    @blast-mixer     at (12, 2)
+    @pyratite-mixer  at (15, 0)
+    @blast-mixer     at (15, 2)
+    @pyratite-mixer  at (18, 0)
+    @blast-mixer     at (18, 2)
+    @unloader        at (2, 0)
+    @unloader        at (2, 1)
+    @unloader        at (2, 2)
+    @unloader        at (2, 3)
+    @unloader        at (5, 0)
+    @bridge-conveyor at (5, 1)
+    @unloader        at (5, 2)
+    @unloader        at (5, 3)
+    @bridge-conveyor at (5, 4) connected to (5, 1)
+    @item-source     at (5, 5) item @coal
+    @unloader        at (8, 0)
+    @bridge-conveyor at (8, 1)
+    @unloader        at (8, 2)
+    @unloader        at (8, 3)
+    @bridge-conveyor at (8, 4) connected to (8, 1)
+    @item-source     at (8, 5) item @lead
+    @unloader        at (11, 0)
+    @bridge-conveyor at (11, 1)
+    @unloader        at (11, 2)
+    @unloader        at (11, 3)
+    @bridge-conveyor at (11, 4) connected to (11, 1)
+    @item-source     at (11, 5) item @sand
+    @unloader        at (14, 0)
+    @unloader        at (14, 1)
+    @bridge-conveyor at (14, 2)
+    @unloader        at (14, 3)
+    @bridge-conveyor at (14, 4) connected to (14, 2)
+    @item-source     at (14, 5) item @spore-pod
+    @unloader        at (17, 0)
+    @unloader        at (17, 1)
+    @unloader        at (17, 2)
+    @unloader        at (17, 3)
+    @bridge-conveyor at (0, 4) connected to (3, 4)
+    @bridge-conveyor at (3, 4) connected to (6, 4)
+    @bridge-conveyor at (6, 4) connected to (9, 4)
+    @bridge-conveyor at (9, 4) connected to (12, 4)
+    @bridge-conveyor at (12, 4) connected to (15, 4)
+    @bridge-conveyor at (15, 4) connected to (18, 4)
+    @bridge-conveyor at (18, 4) connected to (19, 4)
+    @bridge-conveyor at (19, 4)
+    @item-void       at (19, 5)
+    @power-source    at (3, -1) connected to (0, 0), (0, 2), (3, 0), (3, 2), (6, 0), (6, 2)
+    @power-source    at (12, -1) connected to (9, 0), (9, 2), (12, 0), (12, 2), (15, 0), (15, 2)
+    @power-source    at (18, -1) connected to (18, 0), (18, 2)
+end

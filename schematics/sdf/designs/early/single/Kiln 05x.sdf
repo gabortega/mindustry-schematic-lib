@@ -1,0 +1,41 @@
+// @warmup 12000
+schematic
+    name = "Kiln 05x"
+
+    @kiln                at ( 1,  4)
+    @kiln                at ( 4,  2)
+    @kiln                at ( 4,  4)
+    @kiln                at ( 7,  2)
+    @kiln                at ( 7,  4)
+    // sand from the left through the empty bottom-left slot: its end feeds column 2 and passes the rest under the kilns to column 5
+    @item-source         at ( 0,  2) item @sand
+    @bridge-conveyor     at ( 1,  2) connected to +(2, 0)
+    @bridge-conveyor     at ( 3,  2)
+    @bridge-conveyor     at ( 3,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 6,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 6,  2)
+    @sorter              at ( 3,  3) item @sand
+    @sorter              at ( 3,  4) item @lead
+    @sorter              at ( 6,  3) item @sand
+    @sorter              at ( 6,  4) item @lead
+    // lead from the top: an end above the collector row splits it into both columns
+    @item-source         at ( 2,  8) item @lead
+    @bridge-conveyor     at ( 2,  7) connected to +(1, 0)
+    @bridge-conveyor     at ( 3,  7)
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 4,  7) connected to +(2, 0)
+    @bridge-conveyor     at ( 6,  7) connected to -(0, 2)
+    @bridge-conveyor     at ( 6,  5)
+    // collectors
+    @bridge-conveyor     at ( 2,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  6) connected to +(1, 0)
+    @bridge-conveyor     at ( 9,  6) connected to -(0, 4)
+    @bridge-conveyor     at ( 9,  2) connected to -(0, 1)
+    @bridge-conveyor     at ( 5,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 9,  1)
+    @item-void           at (10,  1)
+    @power-source        at ( 5,  0) connected to +(-4, 4), +(-1, 2), +(-1, 4), +(2, 2), +(2, 4)
+end

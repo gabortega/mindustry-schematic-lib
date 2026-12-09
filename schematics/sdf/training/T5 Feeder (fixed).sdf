@@ -1,0 +1,278 @@
+// A source decompiled by Mindcode (generator --dump): the stored schematic is kept as provided, and this source rebuilds it up
+// to configs that act the same (bridge ends: no link, a link to itself or an invalid one; rotations of blocks that don't rotate).
+// Its processors link conveyor2 without a conveyor1, as the game allows: Mindcode needs allow-link-gaps for that.
+// @allowLinkGaps
+schematic
+    name = "T5 Feeder (fixed)"
+
+    @power-source        at ( 0, 11) connected to +(2, 0), +(5, 4)
+    @item-void           at ( 1, 11)
+    @unloader            at ( 2,  5)
+p0-smelter1, p1-smelter1:
+    @surge-smelter       at ( 2,  6)
+    @phase-conveyor      at ( 2, 11)
+p0-smelter2, p1-smelter2:
+    @surge-smelter       at ( 3,  3)
+    @power-node          at ( 4,  2) connected to +(2, -1), +(2, 4), +(6, -1)
+    @micro-processor     at ( 4,  9) processor
+        links
+            p0-router1 as router1
+            p0-conveyor1 as conveyor1
+            p0-smelter1 as smelter1
+            p0-smelter2 as smelter2
+            p0-smelter3 as smelter3
+        end
+        mlog = mlog-0
+    end
+    @unloader            at ( 4, 10)
+    @phase-conveyor      at ( 4, 11) connected to -(2, 0)
+    @unloader            at ( 4, 12)
+    @bridge-conveyor     at ( 4, 13)
+    @bridge-conveyor     at ( 4, 16) connected to -(0, 3)
+    @phase-conveyor      at ( 5,  2) connected to +(0, 5)
+    @bridge-conveyor     at ( 5,  6) connected to +(2, 0)
+    @phase-conveyor      at ( 5,  7)
+    @junction            at ( 5,  8)
+    @armored-conveyor    at ( 5,  9) facing north
+    @vault               at ( 5, 10)
+    @titanium-conveyor   at ( 5, 13) facing south
+    @armored-conveyor    at ( 5, 14) facing south
+    @phase-conveyor      at ( 5, 15)
+    @armored-conveyor    at ( 5, 16) facing west 
+    @phase-conveyor      at ( 6,  1) connected to +(0, 5)
+    @sorter              at ( 6,  2)
+    @phase-conveyor      at ( 6,  3)
+    @unloader            at ( 6,  4)
+p1-conveyor3:
+    @phase-conveyor      at ( 6,  5)
+    @phase-conveyor      at ( 6,  6)
+    @micro-processor     at ( 6,  7) processor
+        links
+            p1-smelter1 as smelter1
+            p1-smelter2 as smelter2
+            p1-smelter3 as smelter3
+            p1-sorter1 as sorter1
+            p1-conveyor2 as conveyor2
+            p1-conveyor3 as conveyor3
+        end
+        mlog = mlog-1
+    end
+    @titanium-conveyor   at ( 6,  8) facing west 
+    @unloader            at ( 6,  9) item @silicon
+p0-router1:
+    @router              at ( 6, 13)
+    @graphite-press      at ( 6, 14)
+    @armored-conveyor    at ( 6, 16) facing west 
+p0-smelter3, p1-smelter3:
+    @surge-smelter       at ( 7,  2)
+    @titanium-conveyor   at ( 7,  5) facing north
+    @bridge-conveyor     at ( 7,  6) connected to +(0, 3)
+    @power-node          at ( 7,  7) connected to -(5, 1), +(-5, 4), -(4, 4), +(-3, 4), -(2, 5), -(2, 0), -(1, 4), -(1, 2), -(0, 5), +(3, -5)
+    @titanium-conveyor   at ( 7,  8) facing west 
+    @bridge-conveyor     at ( 7,  9)
+    @unloader            at ( 7, 13) item @coal
+    @armored-conveyor    at ( 7, 16) facing west 
+    @junction            at ( 8,  5)
+    @silicon-crucible    at ( 8,  6)
+    @silicon-crucible    at ( 8,  9)
+    @silicon-crucible    at ( 8, 12)
+    @silicon-crucible    at ( 8, 15)
+p0-conveyor1:
+    @armored-conveyor    at ( 9,  5) facing west 
+    @bridge-conveyor     at (10,  0)
+    @phase-conveyor      at (10,  1) connected to -(4, 0)
+    @plastanium-compressor at (10,  2)
+    @kiln                at (10,  4)
+    @liquid-router       at (11,  1)
+    @pyratite-mixer      at (11,  6)
+    @unloader            at (11,  8)
+    @pyratite-mixer      at (11,  9)
+    @unloader            at (11, 11)
+    @pyratite-mixer      at (11, 12)
+    @unloader            at (11, 14)
+    @pyratite-mixer      at (11, 15)
+    @unloader            at (11, 17)
+    @phase-conduit       at (12,  1)
+    @unloader            at (12,  2) item @titanium
+    @phase-conveyor      at (12,  3) connected to -(6, 0)
+    @unloader            at (12,  5)
+    @overflow-gate       at (12,  8)
+    @overflow-gate       at (12, 11)
+    @power-node          at (12, 14) connected to -(4, 5), -(4, 2), +(-4, 1), -(1, 5), +(0, 3), +(6, -2)
+    @phase-conveyor      at (12, 17)
+    @bridge-conveyor     at (13,  0) connected to -(3, 0)
+    @plastanium-compressor at (13,  1)
+    @bridge-conveyor     at (13,  3) connected to -(0, 3)
+    @sorter              at (13,  4)
+    @phase-conveyor      at (13,  5)
+    @overdrive-projector at (13,  6)
+    @junction            at (13,  8)
+    @inverted-sorter     at (13,  9)
+    @inverted-sorter     at (13, 10)
+    @inverted-sorter     at (13, 11)
+    @inverted-sorter     at (13, 12)
+    @armored-conveyor    at (13, 13) facing north
+    @armored-conveyor    at (13, 14) facing north
+    @phase-conveyor      at (13, 15) connected to -(8, 0)
+    @armored-conveyor    at (14,  0) facing north
+    @armored-conveyor    at (14,  4) facing west 
+    @titanium-conveyor   at (14,  5) facing north
+    @inverted-sorter     at (14,  8)
+    @unloader            at (14,  9) item @lead
+    @unloader            at (14, 10) item @coal
+    @unloader            at (14, 11) item @sand
+    @inverted-sorter     at (14, 12)
+    @armored-conveyor    at (14, 13) facing west 
+    @unloader            at (14, 14)
+    @phase-weaver        at (14, 15)
+    @phase-conveyor      at (14, 17)
+    @titanium-conveyor   at (15,  0) facing west 
+    @phase-conduit       at (15,  1)
+    @plastanium-compressor at (15,  2)
+    @titanium-conveyor   at (15,  4) facing west 
+    @phase-conveyor      at (15,  5) connected to -(9, 0)
+p1-sorter1:
+    @sorter              at (15,  6)
+    @power-node          at (15,  7) connected to -(7, 1), -(5, 3), -(4, 1), -(3, 4), -(2, 6), -(2, 2), -(0, 5), -(0, 2), +(3, 5), +(6, -1)
+    @unloader            at (15,  8) item @sand
+    @vault               at (15,  9)
+    @unloader            at (15, 12) item @coal
+    @phase-weaver        at (15, 13)
+    @unloader            at (15, 17) item @thorium
+    @titanium-conveyor   at (16,  0) facing west 
+    @unloader            at (16,  1) item @titanium
+    @titanium-conveyor   at (16,  4) facing west 
+p1-conveyor2:
+    @armored-conveyor    at (16,  5) facing west 
+    @sorter              at (16,  6)
+    @junction            at (16,  7)
+    @unloader            at (16,  8) item @lead
+    @unloader            at (16, 12) item @sand
+    @phase-weaver        at (16, 15)
+    @titanium-conveyor   at (16, 17) facing south
+    @plastanium-compressor at (17,  1)
+    @armored-conveyor    at (17,  3) facing north
+    @titanium-conveyor   at (17,  4) facing west 
+    @armored-conveyor    at (17,  5) facing west 
+    @micro-processor     at (17,  7) processor
+        links
+            p2-unloader1 as unloader1
+        end
+        mlog = mlog-2
+    end
+p2-unloader1:
+    @unloader            at (17,  8) item @sand
+    @unloader            at (17, 12) item @sand
+    @phase-weaver        at (17, 13)
+    @unloader            at (18,  3) item @titanium
+    @armored-conveyor    at (18,  4) facing west 
+    @armored-conveyor    at (18,  5) facing west 
+    @phase-conveyor      at (18,  8) connected to +(0, 9)
+    @overflow-gate       at (18,  9)
+    @incinerator         at (18, 10)
+    @overflow-gate       at (18, 11)
+    @power-node          at (18, 12) connected to +(-6, 2), +(-5, 3), +(-5, 4), +(-4, 3), +(-4, 5), -(3, 5), +(-3, 1), +(-2, 3), -(0, 2), +(1, 3)
+    @unloader            at (18, 15)
+    @armored-conveyor    at (18, 16) facing east 
+    @phase-conveyor      at (18, 17) connected to -(6, 0)
+    @bridge-conduit      at (19,  1)
+    @plastanium-compressor at (19,  2)
+    @titanium-conveyor   at (19,  4) facing west 
+    @armored-conveyor    at (19,  5) facing west 
+    @plastanium-conveyor at (19,  9) facing west 
+    @plastanium-conveyor at (19, 11) facing west 
+    @titanium-conveyor   at (19, 14) facing north
+    @phase-conveyor      at (19, 15) connected to -(6, 0)
+    @titanium-conveyor   at (19, 16) facing south
+    @unloader            at (20,  1) item @titanium
+    @titanium-conveyor   at (20,  4) facing west 
+    @armored-conveyor    at (20,  5) facing west 
+    @plastanium-conveyor at (20,  8) facing north
+    @plastanium-conveyor at (20,  9) facing west 
+    @plastanium-conveyor at (20, 10) facing north
+    @plastanium-conveyor at (20, 11) facing west 
+    @plastanium-conveyor at (20, 12) facing south
+    @phase-conveyor      at (20, 17) connected to -(6, 0)
+    @plastanium-compressor at (21,  1)
+    @armored-conveyor    at (21,  3) facing north
+    @armored-conveyor    at (21,  4) facing west 
+    @item-source         at (21,  5) item @copper
+    @power-node          at (21,  6) connected to +(-6, 1), -(4, 5), +(-3, 2), -(2, 4), -(2, 0), -(0, 5), +(4, -1), +(4, 0), +(5, -3)
+    @plastanium-conveyor at (21,  8) facing west 
+    @plastanium-conveyor at (21,  9) facing west 
+    @plastanium-conveyor at (21, 10) facing west 
+    @plastanium-conveyor at (21, 11) facing west 
+    @plastanium-conveyor at (21, 12) facing west 
+    @item-source         at (21, 17) item @thorium
+    @item-source         at (22,  3) item @titanium
+    @armored-conveyor    at (22,  8) facing west 
+    @item-source         at (22,  9) item @sand
+    @item-source         at (22, 10) item @coal
+    @item-source         at (22, 11) item @sand
+    @armored-conveyor    at (22, 12) facing west 
+    @bridge-conduit      at (23,  1) connected to -(4, 0)
+    @liquid-router       at (23,  2)
+    @item-source         at (23,  8) item @lead
+    @item-source         at (23, 12) item @lead
+    @phase-conduit       at (24,  1) connected to -(12, 0)
+    @liquid-router       at (24,  2)
+    @phase-conveyor      at (24,  3) connected to -(12, 0)
+    @item-source         at (24,  4) item @titanium
+    @power-node          at (24, 15) connected to +(-6, 2), -(5, 2), -(5, 0), +(-4, 2)
+    @phase-conduit       at (25,  1) connected to -(10, 0)
+    @liquid-router       at (25,  2)
+    @liquid-source       at (26,  2) liquid @oil
+    @power-source        at (26,  3) connected to +(-5, 3), -(2, 2), -(2, 0), -(1, 2)
+    @phase-conveyor      at (19, 13) connected to -(0, 7)
+    @phase-conveyor      at (19,  6) connected to +(6, 0)
+    @phase-conveyor      at (25,  6) connected to -(0, 1)
+    @phase-conveyor      at (25,  5) connected to -(12, 0)
+end
+
+mlog-0 = """
+    control enabled router1 1 0 0 0
+    control enabled conveyor1 1 0 0 0
+    control enabled smelter1 0 0 0 0
+    control enabled smelter2 0 0 0 0
+    control enabled smelter3 0 0 0 0
+    wait 0.1
+    control enabled router1 0 0 0 0
+    control enabled conveyor1 0 0 0 0
+    wait 0.2
+    control enabled smelter1 1 0 0 0
+    control enabled smelter2 1 0 0 0
+    control enabled smelter3 1 0 0 0
+    wait 1.7
+    """
+
+mlog-1 = """
+    sensor s1 smelter1 @lead
+    sensor s2 smelter2 @lead
+    sensor s3 smelter3 @lead
+    sensor c3 conveyor3 @lead
+    op add result s1 s2
+    op add result result s3
+    op add result result c3
+    jump 10 lessThan result 50
+    control enabled sorter1 0 0 0 0
+    jump 11 always x false
+    control enabled sorter1 1 0 0 0
+    sensor s1 smelter1 @copper
+    sensor s2 smelter2 @copper
+    sensor s3 smelter3 @copper
+    sensor c3 conveyor3 @copper
+    op add result s1 s2
+    op add result result s3
+    op add result result c3
+    jump 21 lessThan result 50
+    control enabled conveyor2 0 0 0 0
+    end
+    control enabled conveyor2 1 0 0 0
+    """
+
+mlog-2 = """
+    control config unloader1 @sand 0 0 0
+    wait 0.6
+    control config unloader1 @coal 0 0 0
+    wait 0.4
+    """

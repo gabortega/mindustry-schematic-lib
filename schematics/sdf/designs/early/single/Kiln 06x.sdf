@@ -1,0 +1,40 @@
+// @warmup 3600
+schematic
+    name = "Kiln 06x"
+
+    @kiln                at ( 0,  2)
+    @kiln                at ( 0,  4)
+    @kiln                at ( 3,  2)
+    @kiln                at ( 3,  4)
+    @kiln                at ( 6,  2)
+    @kiln                at ( 6,  4)
+    @item-source         at ( 2,  0) item @sand
+    @bridge-conveyor     at ( 2,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 2,  2)
+    @sorter              at ( 2,  3) item @sand
+    @sorter              at ( 2,  4) item @lead
+    @bridge-conveyor     at ( 2,  5)
+    @bridge-conveyor     at ( 2,  6) connected to -(0, 1)
+    @item-source         at ( 2,  7) item @lead
+    @item-source         at ( 5,  0) item @sand
+    @bridge-conveyor     at ( 5,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 5,  2)
+    @sorter              at ( 5,  3) item @sand
+    @sorter              at ( 5,  4) item @lead
+    @bridge-conveyor     at ( 5,  5)
+    @bridge-conveyor     at ( 5,  6) connected to -(0, 1)
+    @item-source         at ( 5,  7) item @lead
+    @bridge-conveyor     at ( 0,  6) connected to +(4, 0)
+    @bridge-conveyor     at ( 4,  6) connected to +(4, 0)
+    @bridge-conveyor     at ( 8,  6) connected to -(0, 1)
+    @bridge-conveyor     at ( 8,  5) connected to -(0, 4)
+    @bridge-conveyor     at ( 0,  1) connected to +(4, 0)
+    @bridge-conveyor     at ( 4,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 7,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 8,  1)
+    @item-void           at ( 9,  1)
+    @power-source        at ( 4,  0) connected to +(-4, 2), +(-4, 4), +(-1, 2), +(-1, 4), +(2, 2), +(2, 4)
+    @bridge-conveyor     at ( 8,  3) connected to -(0, 1)
+    @bridge-conveyor     at ( 8,  2)
+    @item-void           at ( 9,  2)
+end

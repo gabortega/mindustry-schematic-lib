@@ -1,0 +1,132 @@
+// a core foundation with 8 linked vaults, ringed by underflow gates; junction runs in a pinwheel carry the
+// corner inputs across to the vaults
+// a source on every input around the ring stands for one titanium belt (sourceRate 12: a belt emptying into a gate
+// delivers 12/s); the core takes everything, incinerating what it can't store
+// @warmup 3600
+// @ticks 3600
+// @sourceRate 12
+// @accepted 12 of the 48 inputs, at the corners where two inputs share a junction run, take 9.7-11.8 of 12 items/s (566.7 of 576 items/s in all)
+schematic
+    name = "V3 Core Setup"
+
+    // inputs: item, liquid, payload and power sources
+    @item-source         at ( 1,  0) item @copper
+    @item-source         at ( 2,  0) item @copper
+    @item-source         at ( 3,  0) item @copper
+    @item-source         at ( 4,  0) item @copper
+    @item-source         at ( 5,  0) item @copper
+    @item-source         at ( 6,  0) item @copper
+    @item-source         at ( 7,  0) item @copper
+    @item-source         at ( 8,  0) item @copper
+    @item-source         at ( 9,  0) item @copper
+    @item-source         at (10,  0) item @copper
+    @item-source         at (11,  0) item @copper
+    @item-source         at (12,  0) item @copper
+    @item-source         at ( 0,  1) item @copper
+    @item-source         at (13,  1) item @copper
+    @item-source         at ( 0,  2) item @copper
+    @item-source         at (13,  2) item @copper
+    @item-source         at ( 0,  3) item @copper
+    @item-source         at (13,  3) item @copper
+    @item-source         at ( 0,  4) item @copper
+    @item-source         at (13,  4) item @copper
+    @item-source         at ( 0,  5) item @copper
+    @item-source         at (13,  5) item @copper
+    @item-source         at ( 0,  6) item @copper
+    @item-source         at (13,  6) item @copper
+    @item-source         at ( 0,  7) item @copper
+    @item-source         at (13,  7) item @copper
+    @item-source         at ( 0,  8) item @copper
+    @item-source         at (13,  8) item @copper
+    @item-source         at ( 0,  9) item @copper
+    @item-source         at (13,  9) item @copper
+    @item-source         at ( 0, 10) item @copper
+    @item-source         at (13, 10) item @copper
+    @item-source         at ( 0, 11) item @copper
+    @item-source         at (13, 11) item @copper
+    @item-source         at ( 0, 12) item @copper
+    @item-source         at (13, 12) item @copper
+    @item-source         at ( 1, 13) item @copper
+    @item-source         at ( 2, 13) item @copper
+    @item-source         at ( 3, 13) item @copper
+    @item-source         at ( 4, 13) item @copper
+    @item-source         at ( 5, 13) item @copper
+    @item-source         at ( 6, 13) item @copper
+    @item-source         at ( 7, 13) item @copper
+    @item-source         at ( 8, 13) item @copper
+    @item-source         at ( 9, 13) item @copper
+    @item-source         at (10, 13) item @copper
+    @item-source         at (11, 13) item @copper
+    @item-source         at (12, 13) item @copper
+
+    // production units
+    @core-foundation     at ( 5,  5)
+
+    // storage and unloaders
+    @vault               at ( 3,  2)
+    @vault               at ( 6,  2)
+    @vault               at ( 9,  3)
+    @vault               at ( 2,  5)
+    @vault               at ( 9,  6)
+    @vault               at ( 2,  8)
+    @vault               at ( 5,  9)
+    @vault               at ( 8,  9)
+
+    // item transport: conveyors, bridges, junctions, sorters, gates, routers
+    @underflow-gate      at ( 1,  1)
+    @underflow-gate      at ( 2,  1)
+    @underflow-gate      at ( 3,  1)
+    @underflow-gate      at ( 4,  1)
+    @underflow-gate      at ( 5,  1)
+    @underflow-gate      at ( 6,  1)
+    @underflow-gate      at ( 7,  1)
+    @underflow-gate      at ( 8,  1)
+    @underflow-gate      at ( 9,  1)
+    @underflow-gate      at (10,  1)
+    @underflow-gate      at (11,  1)
+    @underflow-gate      at (12,  1)
+    @underflow-gate      at ( 1,  2)
+    @junction            at ( 2,  2)
+    @junction            at ( 9,  2)
+    @junction            at (10,  2)
+    @junction            at (11,  2)
+    @underflow-gate      at (12,  2)
+    @underflow-gate      at ( 1,  3)
+    @junction            at ( 2,  3)
+    @underflow-gate      at (12,  3)
+    @underflow-gate      at ( 1,  4)
+    @junction            at ( 2,  4)
+    @underflow-gate      at (12,  4)
+    @underflow-gate      at ( 1,  5)
+    @underflow-gate      at (12,  5)
+    @underflow-gate      at ( 1,  6)
+    @underflow-gate      at (12,  6)
+    @underflow-gate      at ( 1,  7)
+    @underflow-gate      at (12,  7)
+    @underflow-gate      at ( 1,  8)
+    @underflow-gate      at (12,  8)
+    @underflow-gate      at ( 1,  9)
+    @junction            at (11,  9)
+    @underflow-gate      at (12,  9)
+    @underflow-gate      at ( 1, 10)
+    @junction            at (11, 10)
+    @underflow-gate      at (12, 10)
+    @underflow-gate      at ( 1, 11)
+    @junction            at ( 2, 11)
+    @junction            at ( 3, 11)
+    @junction            at ( 4, 11)
+    @junction            at (11, 11)
+    @underflow-gate      at (12, 11)
+    @underflow-gate      at ( 1, 12)
+    @underflow-gate      at ( 2, 12)
+    @underflow-gate      at ( 3, 12)
+    @underflow-gate      at ( 4, 12)
+    @underflow-gate      at ( 5, 12)
+    @underflow-gate      at ( 6, 12)
+    @underflow-gate      at ( 7, 12)
+    @underflow-gate      at ( 8, 12)
+    @underflow-gate      at ( 9, 12)
+    @underflow-gate      at (10, 12)
+    @underflow-gate      at (11, 12)
+    @underflow-gate      at (12, 12)
+end

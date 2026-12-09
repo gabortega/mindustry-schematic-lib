@@ -1,0 +1,35 @@
+// four smelters around one sorter column (coal from below, sand from above) like "Kiln 04x"; 12 sand/s is over one line, so a
+// second sand line comes up a sand-only column on the right (a bridge end and two sorters that pass sand to both smelter rows).
+// All silicon leaves through one void on the left.
+// @warmup 12000
+// @ticks 36000
+schematic
+    name = "Silicon Smelter 04x"
+
+    @silicon-smelter     at ( 2,  2)
+    @silicon-smelter     at ( 2,  4)
+    @silicon-smelter     at ( 5,  2)
+    @silicon-smelter     at ( 5,  4)
+    @item-source         at ( 4,  0) item @coal
+    @bridge-conveyor     at ( 4,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 4,  2)
+    @sorter              at ( 4,  3) item @coal
+    @sorter              at ( 4,  4) item @sand
+    @bridge-conveyor     at ( 4,  5)
+    @bridge-conveyor     at ( 4,  6) connected to -(0, 1)
+    @item-source         at ( 4,  7) item @sand
+    @item-source         at ( 7,  0) item @sand
+    @bridge-conveyor     at ( 7,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 7,  2)
+    @sorter              at ( 7,  3) item @sand
+    @sorter              at ( 7,  4) item @coal
+    @bridge-conveyor     at ( 6,  1) connected to -(3, 0)
+    @bridge-conveyor     at ( 3,  1) connected to -(2, 0)
+    @bridge-conveyor     at ( 6,  6) connected to -(3, 0)
+    @bridge-conveyor     at ( 3,  6) connected to -(2, 0)
+    @bridge-conveyor     at ( 1,  6) connected to -(0, 4)
+    @bridge-conveyor     at ( 1,  2) connected to -(0, 1)
+    @bridge-conveyor     at ( 1,  1)
+    @item-void           at ( 0,  1)
+    @power-source        at ( 0,  4) connected to +(2, -2), +(2, 0), +(5, -2), +(5, 0)
+end

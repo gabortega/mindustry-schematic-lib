@@ -1,0 +1,40 @@
+// one container fed through a ring of underflow gates, emptied by 2 unloaders into 2 output lines on the right
+// a source on every input stands for one titanium belt (sourceRate 12); with every input fed, the output
+// unloaders (11/s each) set the throughput
+// @warmup 3600
+// @ticks 3600
+// @sourceRate 12
+schematic
+    name = "Buffered checkpoint"
+
+    // inputs: item, liquid, payload and power sources
+    @item-source         at ( 1,  0) item @copper
+    @item-source         at ( 2,  0) item @copper
+    @item-source         at ( 3,  0) item @copper
+    @item-source         at ( 0,  1) item @copper
+    @item-source         at ( 0,  2) item @copper
+    @item-source         at ( 0,  3) item @copper
+    @item-source         at ( 0,  4) item @copper
+    @item-source         at ( 1,  5) item @copper
+    @item-source         at ( 2,  5) item @copper
+    @item-source         at ( 3,  5) item @copper
+
+    // storage and unloaders
+    @container           at ( 2,  2)
+    @unloader            at ( 4,  2)
+    @unloader            at ( 4,  3)
+
+    // item transport: conveyors, bridges, junctions, sorters, gates, routers
+    @underflow-gate      at ( 1,  1)
+    @underflow-gate      at ( 2,  1)
+    @underflow-gate      at ( 3,  1)
+    @underflow-gate      at ( 1,  2)
+    @underflow-gate      at ( 1,  3)
+    @underflow-gate      at ( 1,  4)
+    @underflow-gate      at ( 2,  4)
+    @underflow-gate      at ( 3,  4)
+
+    // outputs: voids and incinerators
+    @item-void           at ( 5,  2)
+    @item-void           at ( 5,  3)
+end

@@ -1,0 +1,75 @@
+// 2x2 containers fed through underflow gates and junctions on the left, top and bottom; unloaders between
+// the containers balance them, and 4 unloaders on the right empty them into 4 output lines
+// a source on every input stands for one titanium belt (sourceRate 12); with every input fed, the output
+// unloaders (11/s each) set the throughput
+// @warmup 3600
+// @ticks 3600
+// @sourceRate 12
+schematic
+    name = "Buffered checkpoint (2x2)"
+
+    // inputs: item, liquid, payload and power sources
+    @item-source         at ( 1,  0) item @copper
+    @item-source         at ( 2,  0) item @copper
+    @item-source         at ( 3,  0) item @copper
+    @item-source         at ( 4,  0) item @copper
+    @item-source         at ( 5,  0) item @copper
+    @item-source         at ( 6,  0) item @copper
+    @item-source         at ( 0,  1) item @copper
+    @item-source         at ( 0,  2) item @copper
+    @item-source         at ( 0,  3) item @copper
+    @item-source         at ( 0,  4) item @copper
+    @item-source         at ( 0,  5) item @copper
+    @item-source         at ( 0,  6) item @copper
+    @item-source         at ( 0,  7) item @copper
+    @item-source         at ( 1,  8) item @copper
+    @item-source         at ( 2,  8) item @copper
+    @item-source         at ( 3,  8) item @copper
+    @item-source         at ( 4,  8) item @copper
+    @item-source         at ( 5,  8) item @copper
+    @item-source         at ( 6,  8) item @copper
+
+    // storage and unloaders
+    @container           at ( 2,  2)
+    @container           at ( 5,  2)
+    @unloader            at ( 7,  2)
+    @unloader            at ( 4,  3)
+    @unloader            at ( 7,  3)
+    @unloader            at ( 3,  4)
+    @unloader            at ( 6,  4)
+    @container           at ( 2,  5)
+    @unloader            at ( 4,  5)
+    @container           at ( 5,  5)
+    @unloader            at ( 7,  5)
+    @unloader            at ( 7,  6)
+
+    // item transport: conveyors, bridges, junctions, sorters, gates, routers
+    @underflow-gate      at ( 1,  1)
+    @underflow-gate      at ( 2,  1)
+    @underflow-gate      at ( 3,  1)
+    @junction            at ( 4,  1)
+    @underflow-gate      at ( 5,  1)
+    @underflow-gate      at ( 6,  1)
+    @underflow-gate      at ( 1,  2)
+    @underflow-gate      at ( 4,  2)
+    @underflow-gate      at ( 1,  3)
+    @junction            at ( 1,  4)
+    @underflow-gate      at ( 2,  4)
+    @underflow-gate      at ( 4,  4)
+    @underflow-gate      at ( 5,  4)
+    @underflow-gate      at ( 1,  5)
+    @underflow-gate      at ( 1,  6)
+    @underflow-gate      at ( 4,  6)
+    @underflow-gate      at ( 1,  7)
+    @underflow-gate      at ( 2,  7)
+    @underflow-gate      at ( 3,  7)
+    @junction            at ( 4,  7)
+    @underflow-gate      at ( 5,  7)
+    @underflow-gate      at ( 6,  7)
+
+    // outputs: voids and incinerators
+    @item-void           at ( 8,  2)
+    @item-void           at ( 8,  3)
+    @item-void           at ( 8,  5)
+    @item-void           at ( 8,  6)
+end

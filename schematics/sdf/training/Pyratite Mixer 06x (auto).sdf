@@ -1,0 +1,47 @@
+schematic
+    name = "Pyratite Mixer 06x (auto)"
+
+    @item-void            at ( 7, 10)
+    @titanium-conveyor    at ( 7,  9) facing north
+    @titanium-conveyor    at ( 4,  8) facing east
+    @titanium-conveyor    at ( 5,  8) facing east
+    @titanium-conveyor    at ( 6,  8) facing east
+    @titanium-conveyor    at ( 7,  8) facing north
+    @titanium-conveyor    at ( 8,  8) facing west
+    @titanium-conveyor    at ( 9,  8) facing west
+    @titanium-conveyor    at (10,  8) facing west
+    @titanium-conveyor    at ( 4,  7) facing north
+    @titanium-conveyor    at (10,  7) facing north
+    @titanium-conveyor    at ( 2,  6) facing east
+    @titanium-conveyor    at ( 3,  6) facing east
+    @titanium-conveyor    at ( 4,  6) facing north
+    @pyratite-mixer       at ( 5,  6)
+    @pyratite-mixer       at ( 8,  6)
+    @titanium-conveyor    at (10,  6) facing north
+    @titanium-conveyor    at (11,  6) facing west
+    @titanium-conveyor    at (12,  6) facing west
+    @titanium-conveyor    at ( 2,  5) facing north
+    @power-source         at ( 5,  5) connected to (3, 2), (3, 4), (5, 6)
+    @unloader             at ( 6,  5)
+    @unloader             at ( 8,  5)
+    @power-source         at ( 9,  5) connected to (8, 6), (10, 2), (10, 4)
+    @titanium-conveyor    at (12,  5) facing north
+    @titanium-conveyor    at ( 2,  4) facing north
+    @pyratite-mixer       at ( 3,  4)
+    @unloader             at ( 5,  4)
+    @unloader             at ( 9,  4)
+    @pyratite-mixer       at (10,  4)
+    @titanium-conveyor    at (12,  4) facing north
+    @titanium-conveyor    at ( 2,  3) facing north
+    @unloader             at ( 5,  3)
+    @vault                at ( 6,  2)
+    @unloader             at ( 9,  3)
+    @titanium-conveyor    at (12,  3) facing north
+    @titanium-conveyor    at ( 2,  2) facing north
+    @pyratite-mixer       at ( 3,  2)
+    @pyratite-mixer       at (10,  2)
+    @titanium-conveyor    at (12,  2) facing north
+    @item-source          at ( 6,  1) item @sand
+    @item-source          at ( 7,  1) item @coal
+    @item-source          at ( 8,  1) item @lead
+end

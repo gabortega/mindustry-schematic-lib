@@ -1,0 +1,65 @@
+// as many smelters as 2 coal and 3 sand lines feed at full speed (11 reached only 96%): five smelter columns with four input
+// columns: sorter (coal + sand), unloaders, sorter (coal + sand), sand-only with an unloader on top. The unloader columns hand
+// coal and sand across, so each line enters at one column. Outputs: the bottom-left smelters left (4.5/s), the rest right
+// (10.5/s). 15x6 is longer than 2:1; the ratio is a strong suggestion (rule 8).
+// @warmup 30000
+// @ticks 36000
+schematic
+    name = "Silicon Smelter 10x"
+
+    @silicon-smelter     at ( 1,  2)
+    @silicon-smelter     at ( 1,  4)
+    @silicon-smelter     at ( 4,  2)
+    @silicon-smelter     at ( 4,  4)
+    @silicon-smelter     at ( 7,  2)
+    @silicon-smelter     at ( 7,  4)
+    @silicon-smelter     at (10,  2)
+    @silicon-smelter     at (10,  4)
+    @silicon-smelter     at (13,  2)
+    @silicon-smelter     at (13,  4)
+    @item-source         at ( 3,  0) item @coal
+    @bridge-conveyor     at ( 3,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2)
+    @sorter              at ( 3,  3) item @coal
+    @sorter              at ( 3,  4) item @sand
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @item-source         at ( 3,  7) item @sand
+    @item-source         at ( 9,  0) item @coal
+    @bridge-conveyor     at ( 9,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 9,  2)
+    @sorter              at ( 9,  3) item @coal
+    @sorter              at ( 9,  4) item @sand
+    @bridge-conveyor     at ( 9,  5)
+    @bridge-conveyor     at ( 9,  6) connected to -(0, 1)
+    @item-source         at ( 9,  7) item @sand
+    @unloader            at ( 6,  2)
+    @unloader            at ( 6,  3)
+    @unloader            at ( 6,  4)
+    @unloader            at ( 6,  5)
+    @item-source         at (12,  0) item @sand
+    @bridge-conveyor     at (12,  1) connected to +(0, 1)
+    @bridge-conveyor     at (12,  2)
+    @sorter              at (12,  3) item @sand
+    @sorter              at (12,  4) item @coal
+    @unloader            at (12,  5)
+    @bridge-conveyor     at ( 8,  1) connected to -(3, 0)
+    @bridge-conveyor     at ( 5,  1) connected to -(3, 0)
+    @bridge-conveyor     at ( 2,  1) connected to -(1, 0)
+    @bridge-conveyor     at ( 1,  1)
+    @item-void           at ( 0,  1)
+    @bridge-conveyor     at (11,  1) connected to +(3, 0)
+    @bridge-conveyor     at (14,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 2,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  6) connected to +(3, 0)
+    @bridge-conveyor     at (11,  6) connected to +(3, 0)
+    @bridge-conveyor     at (14,  6) connected to +(1, 0)
+    @bridge-conveyor     at (15,  6) connected to -(0, 4)
+    @bridge-conveyor     at (15,  2) connected to -(0, 1)
+    @bridge-conveyor     at (15,  1)
+    @item-void           at (16,  1)
+    @power-source        at ( 0,  4) connected to +(1, -2), +(1, 0), +(4, -2), +(4, 0)
+    @power-source        at (16,  4) connected to -(6, 2), -(6, 0), -(3, 2), -(3, 0)
+    @power-source        at ( 6,  7) connected to +(1, -5), +(1, -3)
+end

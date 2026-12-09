@@ -1,3 +1,22 @@
+# IntelliJ IDEA
+.idea
+*.iml
+*.ipr
+*.iws
+.ijwb
+# its own build's output, when it builds instead of Gradle (<module>/out/test/resources)
+out/
+
+### VS Code ###
+.vscode
+
+### SonarQube ###
+# the Java analyzer's cache (spring-context-model.json), written by a scan or by SonarQube for IDE
+/.sonar/
+
+### Mac OS ###
+.DS_Store
+
 # Compiled class file
 *.class
 

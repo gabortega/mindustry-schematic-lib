@@ -1,0 +1,41 @@
+// six smelters in three columns: a sorter column (coal from below, sand from above) on the left, a sand-only column on the right
+// (sand from below, passed up by two sorters) with an unloader on top that hands coal across to the right column (ref:
+// t-unloader-balance). One coal and two sand lines; all silicon leaves through one void on the right.
+// @warmup 12000
+// @ticks 36000
+schematic
+    name = "Silicon Smelter 06x"
+
+    @silicon-smelter     at ( 1,  2)
+    @silicon-smelter     at ( 1,  4)
+    @silicon-smelter     at ( 4,  2)
+    @silicon-smelter     at ( 4,  4)
+    @silicon-smelter     at ( 7,  2)
+    @silicon-smelter     at ( 7,  4)
+    @item-source         at ( 3,  0) item @coal
+    @bridge-conveyor     at ( 3,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2)
+    @sorter              at ( 3,  3) item @coal
+    @sorter              at ( 3,  4) item @sand
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @item-source         at ( 3,  7) item @sand
+    @item-source         at ( 6,  0) item @sand
+    @bridge-conveyor     at ( 6,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 6,  2)
+    @sorter              at ( 6,  3) item @sand
+    @sorter              at ( 6,  4) item @coal
+    @unloader            at ( 6,  5)
+    @bridge-conveyor     at ( 2,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 2,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  6) connected to +(1, 0)
+    @bridge-conveyor     at ( 9,  6) connected to -(0, 4)
+    @bridge-conveyor     at ( 9,  2) connected to -(0, 1)
+    @bridge-conveyor     at ( 9,  1)
+    @item-void           at (10,  1)
+    @power-source        at ( 0,  3) connected to +(1, -1), +(1, 1), +(4, -1), +(4, 1)
+    @power-source        at (10,  4) connected to -(3, 2), -(3, 0)
+end

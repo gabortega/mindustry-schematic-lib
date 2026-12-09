@@ -1,0 +1,37 @@
+// as many kilns as 1 lead and 1 sand line feed: the "Kiln 04x" cell (four kilns around one sorter column) plus a fifth kiln on
+// its right, fed by two unloaders that balance lead and sand from the two kilns beside them (ref: t-unloader-balance).
+// Sand from the bottom, lead from the top; all metaglass leaves through one void on the right, beside the fifth kiln.
+// @warmup 12000
+// @ticks 36000
+schematic
+    name = "Kiln 05x"
+
+    @kiln                at ( 1,  2)
+    @kiln                at ( 4,  2)
+    @kiln                at ( 1,  4)
+    @kiln                at ( 4,  4)
+    @kiln                at ( 7,  3)
+    @item-source         at ( 3,  0) item @sand
+    @bridge-conveyor     at ( 3,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2)
+    @sorter              at ( 3,  3) item @sand
+    @sorter              at ( 3,  4) item @lead
+    @item-source         at ( 3,  7) item @lead
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @bridge-conveyor     at ( 3,  5)
+    // the fifth kiln takes its lead and sand from its neighbours
+    @unloader            at ( 6,  3)
+    @unloader            at ( 6,  4)
+    // collectors: both rows and the fifth kiln meet at an end in the empty tile above it, so no column is spent on them
+    @bridge-conveyor     at ( 2,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(0, 4)
+    @bridge-conveyor     at ( 2,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  6) connected to -(0, 1)
+    @bridge-conveyor     at ( 7,  5) connected to +(1, 0)
+    @bridge-conveyor     at ( 8,  5)
+    @item-void           at ( 9,  5)
+    @power-source        at ( 0,  3) connected to +(1, -1), +(1, 1), +(4, -1), +(4, 1)
+    @power-source        at ( 9,  3) connected to -(2, 0)
+end

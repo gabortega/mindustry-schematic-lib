@@ -1,0 +1,23 @@
+// @warmup 3600
+schematic
+    name = "Graphite Press 06x"
+
+    @graphite-press      at ( 0,  3)
+    @graphite-press      at ( 1,  1)
+    @graphite-press      at ( 1,  5)
+    @inverted-sorter     at ( 2,  3) item @coal
+    @sorter              at ( 2,  4) item @graphite
+    @item-void           at ( 3,  0)
+    @bridge-conveyor     at ( 3,  1)
+    @bridge-conveyor     at ( 3,  2) connected to -(0, 1)
+    @sorter              at ( 3,  3)
+    @bridge-conveyor     at ( 3,  4)
+    @bridge-conveyor     at ( 3,  5) connected to -(0, 4)
+    @bridge-conveyor     at ( 3,  7) connected to -(0, 3)
+    @item-source         at ( 3,  8) item @coal
+    @graphite-press      at ( 4,  1)
+    @inverted-sorter     at ( 4,  3) item @coal
+    @sorter              at ( 4,  4) item @graphite
+    @graphite-press      at ( 4,  5)
+    @graphite-press      at ( 5,  3)
+end

@@ -1,0 +1,64 @@
+// as many kilns as 2 lead and 2 sand lines feed at full speed (11 reached only 96%): two "Kiln 04x" cells (four kilns around one
+// sorter column, each with its own lead and sand line) with two kilns stacked between them, fed by unloaders from both cells
+// (ref: t-unloader-balance). The bottom-right kiln also feeds the top line from its side, so the outputs run 9 (left) and 11 (right).
+// 15x6 is longer than 2:1, but every layout within 2:1 needed far more area (9x13 = 117); the ratio is a strong suggestion.
+// @warmup 12000
+// @ticks 36000
+schematic
+    name = "Kiln 10x"
+
+    @kiln                at ( 1,  2)
+    @kiln                at ( 1,  4)
+    @kiln                at ( 4,  2)
+    @kiln                at ( 4,  4)
+    @kiln                at ( 7,  2)
+    @kiln                at ( 7,  4)
+    @kiln                at (10,  2)
+    @kiln                at (10,  4)
+    @kiln                at (13,  2)
+    @kiln                at (13,  4)
+    @item-source         at ( 3,  0) item @sand
+    @bridge-conveyor     at ( 3,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2)
+    @sorter              at ( 3,  3) item @sand
+    @sorter              at ( 3,  4) item @lead
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @item-source         at ( 3,  7) item @lead
+    @item-source         at (12,  0) item @sand
+    @bridge-conveyor     at (12,  1) connected to +(0, 1)
+    @bridge-conveyor     at (12,  2)
+    @sorter              at (12,  3) item @sand
+    @sorter              at (12,  4) item @lead
+    @bridge-conveyor     at (12,  5)
+    @bridge-conveyor     at (12,  6) connected to -(0, 1)
+    @item-source         at (12,  7) item @lead
+    // the two middle kilns take lead and sand from the cells on both sides
+    @unloader            at ( 6,  2)
+    @unloader            at ( 6,  3)
+    @unloader            at ( 6,  4)
+    @unloader            at ( 6,  5)
+    @unloader            at ( 9,  2)
+    @unloader            at ( 9,  3)
+    @unloader            at ( 9,  4)
+    @unloader            at ( 9,  5)
+    @bridge-conveyor     at (14,  1) connected to -(3, 0)
+    @bridge-conveyor     at (11,  1) connected to -(4, 0)
+    @bridge-conveyor     at ( 7,  1) connected to -(3, 0)
+    @bridge-conveyor     at ( 4,  1) connected to -(2, 0)
+    @bridge-conveyor     at ( 2,  1) connected to -(1, 0)
+    @bridge-conveyor     at ( 1,  1)
+    @item-void           at ( 0,  1)
+    @bridge-conveyor     at ( 2,  6) connected to +(2, 0)
+    @bridge-conveyor     at ( 4,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 7,  6) connected to +(4, 0)
+    @bridge-conveyor     at (11,  6) connected to +(3, 0)
+    @bridge-conveyor     at (14,  6) connected to +(1, 0)
+    @bridge-conveyor     at (15,  6) connected to -(0, 3)
+    @bridge-conveyor     at (15,  3) connected to -(0, 1)
+    @bridge-conveyor     at (15,  2)
+    @item-void           at (16,  2)
+    @power-source        at ( 0,  4) connected to +(1, -2), +(1, 0), +(4, -2), +(4, 0)
+    @power-source        at (16,  4) connected to -(6, 2), -(6, 0), -(3, 2), -(3, 0)
+    @power-source        at ( 8,  0) connected to +(-1, 2), +(-1, 4)
+end

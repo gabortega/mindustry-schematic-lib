@@ -1,0 +1,145 @@
+// Silicon Smelter 07x with the face meter: the processor shows a happy face while the measured
+// silicon production stays within 1.5 items/s of the design's 10.5/s.
+// @sourceRate 11.05
+schematic
+    name = "Silicon Smelter 07x (face meter)"
+
+    @silicon-smelter     at ( 1,  2)
+    @silicon-smelter     at ( 1,  4)
+    @silicon-smelter     at ( 4,  2)
+    @silicon-smelter     at ( 4,  4)
+    @silicon-smelter     at ( 7,  2)
+    @silicon-smelter     at ( 7,  4)
+    @item-source         at ( 3,  0) item @coal
+    @bridge-conveyor     at ( 3,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2)
+    @sorter              at ( 3,  3) item @coal
+    @sorter              at ( 3,  4) item @sand
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @item-source         at ( 3,  7) item @sand
+    @item-source         at ( 6,  0) item @sand
+    @bridge-conveyor     at ( 6,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 6,  2)
+    @sorter              at ( 6,  3) item @sand
+    @sorter              at ( 6,  4) item @coal
+    @unloader            at ( 6,  5)
+    @silicon-smelter     at (10,  3)
+    @unloader            at ( 9,  3)
+    @unloader            at ( 9,  4)
+    @bridge-conveyor     at ( 2,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(3, 0)
+    @bridge-conveyor     at (11,  1) connected to +(0, 4)
+    @bridge-conveyor     at ( 2,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  6) connected to +(3, 0)
+    @bridge-conveyor     at (11,  6) connected to -(0, 1)
+    @bridge-conveyor     at (10,  5) connected to +(1, 0)
+    @bridge-conveyor     at (11,  5)
+    @item-void           at (12,  5)
+    @power-source        at ( 0,  3) connected to +(1, -1), +(1, 1), +(4, -1), +(4, 1)
+    @power-source        at (12,  3) connected to -(5, 1), +(-5, 1), -(2, 0)
+    // the meter: a large logic display and a logic processor that reads the seven smelters' progress
+    // and shows a happy face while the measured production stays within 1.5 silicon/s of 10.5/s
+    @large-logic-display at ( 0,  8)
+    @logic-processor     at ( 6,  8) processor
+        links
+            ( 1,  2) as smelter1
+            ( 1,  4) as smelter2
+            ( 4,  2) as smelter3
+            ( 4,  4) as smelter4
+            ( 7,  2) as smelter5
+            ( 7,  4) as smelter6
+            (10,  3) as smelter7
+            ( 0,  8) as display1
+        end
+        mindcode = """
+            // a silicon smelter makes one silicon per craft: the sum of the smelters' progress grows at
+            // the production rate in items per second, 10.5/s with all seven at full speed.
+            def drawFace(happy)
+                clear(0, 0, 0);
+                color(255, 214, 79, 255);
+                poly(88, 88, 24, 74, 0);
+                color(40, 30, 15, 255);
+                poly(62, 110, 16, 10, 0);
+                poly(114, 110, 16, 10, 0);
+                if happy then
+                    stroke(7);
+                    line(48, 74, 60, 58);
+                    line(60, 58, 88, 50);
+                    line(88, 50, 116, 58);
+                    line(116, 58, 128, 74);
+                else
+                    stroke(6);
+                    line(48, 122, 72, 131);
+                    line(128, 122, 104, 131);
+                    stroke(7);
+                    line(48, 62, 60, 74);
+                    line(60, 74, 88, 82);
+                    line(88, 82, 116, 74);
+                    line(116, 74, 128, 62);
+                    color(120, 190, 255, 255);
+                    poly(124, 94, 12, 6, 0);
+                    triangle(119, 99, 129, 99, 124, 106);
+                end;
+                display1.drawflush();
+            end;
+
+            max = 10.5;
+            margin = 1.5;
+            last1 = smelter1.@progress;
+            last2 = smelter2.@progress;
+            last3 = smelter3.@progress;
+            last4 = smelter4.@progress;
+            last5 = smelter5.@progress;
+            last6 = smelter6.@progress;
+            last7 = smelter7.@progress;
+            t0 = @time;
+            made = 0;
+            face = 0;
+            drawFace(false);
+            while true do
+                p1 = smelter1.@progress;
+                p2 = smelter2.@progress;
+                p3 = smelter3.@progress;
+                p4 = smelter4.@progress;
+                p5 = smelter5.@progress;
+                p6 = smelter6.@progress;
+                p7 = smelter7.@progress;
+                d = p1 - last1;
+                made += d < 0 ? d + 1 : d;
+                last1 = p1;
+                d = p2 - last2;
+                made += d < 0 ? d + 1 : d;
+                last2 = p2;
+                d = p3 - last3;
+                made += d < 0 ? d + 1 : d;
+                last3 = p3;
+                d = p4 - last4;
+                made += d < 0 ? d + 1 : d;
+                last4 = p4;
+                d = p5 - last5;
+                made += d < 0 ? d + 1 : d;
+                last5 = p5;
+                d = p6 - last6;
+                made += d < 0 ? d + 1 : d;
+                last6 = p6;
+                d = p7 - last7;
+                made += d < 0 ? d + 1 : d;
+                last7 = p7;
+                dt = @time - t0;
+                if dt >= 2000 then
+                    rate = made * 1000 / dt;
+                    happy = rate >= max - margin;
+                    if happy != face then
+                        drawFace(happy);
+                        face = happy;
+                    end;
+                    made = 0;
+                    t0 = @time;
+                end;
+            end;
+            """
+    end
+end

@@ -1,0 +1,89 @@
+// @accepted the coal source supplies about 0.04/s more than the mixers use; it stays in the vault buffer
+schematic
+    name = "Pyratite 6 (unloader)"
+
+    @vault at (3, 2)
+    @pyratite-mixer at (0, 2)
+    @pyratite-mixer at (0, 4)
+    @pyratite-mixer at (7, 2)
+    @pyratite-mixer at (7, 4)
+    @pyratite-mixer at (3, 6)
+    @pyratite-mixer at (3, -1)
+    @unloader at (2, 3)
+    @unloader at (2, 4)
+    @unloader at (6, 3)
+    @unloader at (6, 4)
+    @unloader at (4, 5)
+    @unloader at (4, 1)
+    @item-source at (2, 2) item @lead
+    @item-source at (6, 2) item @sand
+    @item-source at (3, 5) item @coal
+    @power-source at (3, 1) connected to (0, 2), (0, 4), (7, 2), (7, 4), (3, 6), (3, -1)
+    @item-void at (1, 9)
+    @item-void at (2, 9)
+    @item-void at (3, 9)
+    @item-void at (4, 9)
+    @item-void at (5, 9)
+    @item-void at (6, 9)
+    @titanium-conveyor at (2, 0) facing west
+    @titanium-conveyor at (1, 0) facing west
+    @titanium-conveyor at (0, 0) facing west
+    @titanium-conveyor at (-1, 0) facing north
+    @titanium-conveyor at (-1, 1) facing north
+    @titanium-conveyor at (-1, 2) facing north
+    @titanium-conveyor at (-1, 3) facing north
+    @titanium-conveyor at (-1, 4) facing north
+    @titanium-conveyor at (-1, 5) facing north
+    @titanium-conveyor at (-1, 6) facing north
+    @titanium-conveyor at (-1, 7) facing north
+    @titanium-conveyor at (-1, 8) facing east
+    @titanium-conveyor at (0, 8) facing east
+    @router at (1, 8)
+    @titanium-conveyor at (2, 8) facing north
+    @titanium-conveyor at (3, 8) facing north
+    @titanium-conveyor at (4, 8) facing north
+    @titanium-conveyor at (5, 8) facing north
+    @router at (6, 8)
+    @titanium-conveyor at (7, 8) facing west
+    @titanium-conveyor at (8, 8) facing west
+    @titanium-conveyor at (9, 8) facing west
+    @titanium-conveyor at (9, 7) facing north
+    @titanium-conveyor at (9, 6) facing north
+    @titanium-conveyor at (9, 5) facing north
+    @titanium-conveyor at (9, 4) facing north
+    @titanium-conveyor at (9, 3) facing north
+    @titanium-conveyor at (9, 2) facing north
+    @micro-processor at (5, 5) processor
+        links
+            (2, 3) as unloader1
+            (2, 4) as unloader2
+            (6, 3) as unloader3
+            (6, 4) as unloader4
+            (4, 5) as unloader5
+            (4, 1) as unloader6
+        end
+        mlog = """
+            control config unloader1 @lead 0 0 0
+            control config unloader2 @lead 0 0 0
+            control config unloader3 @lead 0 0 0
+            control config unloader4 @lead 0 0 0
+            control config unloader5 @lead 0 0 0
+            control config unloader6 @lead 0 0 0
+            wait 1
+            control config unloader1 @sand 0 0 0
+            control config unloader2 @sand 0 0 0
+            control config unloader3 @sand 0 0 0
+            control config unloader4 @sand 0 0 0
+            control config unloader5 @sand 0 0 0
+            control config unloader6 @sand 0 0 0
+            wait 1
+            control config unloader1 @coal 0 0 0
+            control config unloader2 @coal 0 0 0
+            control config unloader3 @coal 0 0 0
+            control config unloader4 @coal 0 0 0
+            control config unloader5 @coal 0 0 0
+            control config unloader6 @coal 0 0 0
+            wait 1
+            """
+    end
+end

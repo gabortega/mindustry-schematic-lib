@@ -1,0 +1,76 @@
+// @warmup 12000
+// @ticks 36000
+schematic
+    name = "Kiln 10x"
+
+    // lower half (a Kiln 05x cell): sand from the left through the empty bottom-left slot
+    @kiln                at ( 1,  4)
+    @kiln                at ( 4,  2)
+    @kiln                at ( 4,  4)
+    @kiln                at ( 7,  2)
+    @kiln                at ( 7,  4)
+    @item-source         at ( 0,  2) item @sand
+    @bridge-conveyor     at ( 1,  2) connected to +(2, 0)
+    @bridge-conveyor     at ( 3,  2)
+    @bridge-conveyor     at ( 3,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 6,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 6,  2)
+    @sorter              at ( 3,  3) item @sand
+    @sorter              at ( 3,  4) item @lead
+    @sorter              at ( 6,  3) item @sand
+    @sorter              at ( 6,  4) item @lead
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 6,  6) connected to -(0, 1)
+    @bridge-conveyor     at ( 6,  5)
+    // shared middle row: each lead line ends between the halves and feeds one column of each
+    @item-source         at ( 0,  7) item @lead
+    @bridge-conveyor     at ( 1,  7) connected to +(2, 0)
+    @bridge-conveyor     at ( 3,  7)
+    @item-source         at (10,  7) item @lead
+    @bridge-conveyor     at ( 9,  7) connected to -(3, 0)
+    @bridge-conveyor     at ( 6,  7)
+    // upper half, mirrored: sand from the left through the empty top-left slot
+    @kiln                at ( 1,  9)
+    @kiln                at ( 4,  9)
+    @kiln                at ( 4, 11)
+    @kiln                at ( 7,  9)
+    @kiln                at ( 7, 11)
+    @item-source         at ( 0, 12) item @sand
+    @bridge-conveyor     at ( 1, 12) connected to +(2, 0)
+    @bridge-conveyor     at ( 3, 12)
+    @bridge-conveyor     at ( 3, 13) connected to +(3, 0)
+    @bridge-conveyor     at ( 6, 13) connected to -(0, 1)
+    @bridge-conveyor     at ( 6, 12)
+    @sorter              at ( 3, 11) item @sand
+    @sorter              at ( 3, 10) item @lead
+    @sorter              at ( 6, 11) item @sand
+    @sorter              at ( 6, 10) item @lead
+    @bridge-conveyor     at ( 3,  8) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  9)
+    @bridge-conveyor     at ( 6,  8) connected to +(0, 1)
+    @bridge-conveyor     at ( 6,  9)
+    // output A (lower kilns, plus half of the upper right kiln: 11/s)
+    @bridge-conveyor     at ( 9,  9) connected to -(0, 3)
+    @bridge-conveyor     at ( 2,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  6) connected to +(1, 0)
+    @bridge-conveyor     at ( 9,  6) connected to -(0, 4)
+    @bridge-conveyor     at ( 9,  2) connected to -(0, 1)
+    @bridge-conveyor     at ( 5,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 9,  1)
+    @item-void           at (10,  1)
+    // output B (the other upper kilns: 9/s)
+    @bridge-conveyor     at ( 2,  8) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  8) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  8) connected to +(1, 0)
+    @bridge-conveyor     at ( 9,  8) connected to +(0, 4)
+    @bridge-conveyor     at ( 9, 12) connected to +(0, 1)
+    @bridge-conveyor     at ( 5, 13) connected to +(3, 0)
+    @bridge-conveyor     at ( 8, 13) connected to +(1, 0)
+    @bridge-conveyor     at ( 9, 13)
+    @item-void           at (10, 13)
+    @power-source        at ( 5,  0) connected to +(-4, 4), +(-1, 2), +(-1, 4), +(2, 2), +(2, 4)
+    @power-source        at ( 5, 14) connected to -(4, 5), -(1, 5), -(1, 3), +(2, -5), +(2, -3)
+end

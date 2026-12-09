@@ -1,0 +1,40 @@
+// four phase weavers in a 2x2 grid around a middle feed row (y = 3) and a central collector column (x = 2);
+// all three inputs enter from below, the output leaves at the top
+// sand: each line bridges up over a bottom weaver into an end in the middle row, which feeds the top weaver
+// directly and both weavers of its side through an unconfigured sorter (everything passes sideways)
+// thorium: bridges up the center over the bottom collector into the middle end, which feeds both sorters
+// (it dumps up into the empty tile below the top collector, never down: its incoming side)
+// phase: the weavers dump into the two collector bridges (the sorters refuse it: both sideways targets are ends)
+schematic
+    name = "Phase Weaver 04x"
+
+    @phase-weaver    at (0, 1)
+    @phase-weaver    at (3, 1)
+    @phase-weaver    at (0, 4)
+    @phase-weaver    at (3, 4)
+
+    // sand, left line
+    @item-source     at (0, -1) item @sand
+    @bridge-conveyor at (0, 0) connected to (0, 3)
+    @bridge-conveyor at (0, 3)
+    @sorter          at (1, 3)
+
+    // sand, right line
+    @item-source     at (4, -1) item @sand
+    @bridge-conveyor at (4, 0) connected to (4, 3)
+    @bridge-conveyor at (4, 3)
+    @sorter          at (3, 3)
+
+    // thorium
+    @item-source     at (2, -1) item @thorium
+    @bridge-conveyor at (2, 0) connected to (2, 3)
+    @bridge-conveyor at (2, 3)
+
+    // phase fabric
+    @bridge-conveyor at (2, 2) connected to (2, 5)
+    @bridge-conveyor at (2, 5) connected to (2, 6)
+    @bridge-conveyor at (2, 6)
+    @item-void       at (2, 7)
+
+    @power-source    at (5, 6) connected to (0, 1), (3, 1), (0, 4), (3, 4)
+end

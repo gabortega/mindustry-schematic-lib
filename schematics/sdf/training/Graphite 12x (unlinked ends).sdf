@@ -1,0 +1,45 @@
+// A source decompiled by Mindcode (generator --dump): the stored schematic is kept as provided, and this source rebuilds it up
+// to configs that act the same (bridge ends: no link, a link to itself or an invalid one; rotations of blocks that don't rotate).
+// Caveat: this schematic reproduces truly unlinked ends (link -1, which the game can re-link by build order); Schemacode
+// can't write that, so this source stores them linked to an invalid position, which the game never re-links. Use the stored
+// .msch, not this source, to reproduce the bug.
+schematic
+    name = "Graphite 12x (unlinked ends)"
+    description = """
+        Graphite production with 12 presses, 2 inputs, 2 outputs"""
+
+    @graphite-press      at ( 0,  7)
+    @graphite-press      at ( 3,  7)
+    @bridge-conveyor     at ( 2,  7)
+    @bridge-conveyor     at ( 2,  9) connected to -(0, 2)
+    @item-source         at ( 1,  9) item @coal
+    @bridge-conveyor     at ( 2,  8) connected to -(0, 3)
+    @bridge-conveyor     at ( 2,  6) connected to -(0, 2)
+    @graphite-press      at ( 0,  4)
+    @graphite-press      at ( 3,  4)
+    @bridge-conveyor     at ( 2,  4)
+    @bridge-conveyor     at ( 2,  5) connected to -(0, 3)
+    @bridge-conveyor     at ( 2,  3) connected to -(0, 3)
+    @bridge-conveyor     at ( 2,  2)
+    @item-void           at ( 2,  1)
+    @graphite-press      at ( 0,  0)
+    @graphite-press      at ( 3,  0)
+    @bridge-conveyor     at ( 2,  0)
+    @graphite-press      at ( 5,  7)
+    @graphite-press      at ( 8,  7)
+    @bridge-conveyor     at ( 7,  7)
+    @bridge-conveyor     at ( 7,  9) connected to -(0, 2)
+    @item-source         at ( 6,  9) item @coal
+    @bridge-conveyor     at ( 7,  8) connected to -(0, 3)
+    @bridge-conveyor     at ( 7,  6) connected to -(0, 2)
+    @graphite-press      at ( 5,  4)
+    @graphite-press      at ( 8,  4)
+    @bridge-conveyor     at ( 7,  4)
+    @bridge-conveyor     at ( 7,  5) connected to -(0, 3)
+    @bridge-conveyor     at ( 7,  3) connected to -(0, 3)
+    @bridge-conveyor     at ( 7,  2)
+    @item-void           at ( 7,  1)
+    @graphite-press      at ( 5,  0)
+    @graphite-press      at ( 8,  0)
+    @bridge-conveyor     at ( 7,  0)
+end

@@ -1,0 +1,55 @@
+// 5 multi-presses: three side by side below (B1-B3), two above (T1, T2) offset so that each coal end in the gaps beside the
+// top presses touches a bottom press and one or two top presses. Coal and the top water come from the top and sides, the
+// bottom water from below and the right; graphite leaves on the bottom (A, 11/s) and the top (B, 9/s). Rule 9 is a suggestion.
+// B1, B2, B3
+// @warmup 30000
+// @ticks 36000
+schematic
+    name = "Multi-Press 05x"
+
+    @multi-press         at ( 1,  2)
+    @multi-press         at ( 4,  2)
+    @multi-press         at ( 7,  2)
+    // T1, T2
+    @multi-press         at ( 2,  5)
+    @multi-press         at ( 6,  5)
+    // coal from the top into the three gaps beside the top presses
+    @item-source         at ( 1,  9) item @coal
+    @bridge-conveyor     at ( 1,  8) connected to -(0, 3)
+    @bridge-conveyor     at ( 1,  5)
+    @item-source         at ( 5,  9) item @coal
+    @bridge-conveyor     at ( 5,  8) connected to -(0, 3)
+    @bridge-conveyor     at ( 5,  5)
+    @item-source         at ( 9,  9) item @coal
+    @bridge-conveyor     at ( 9,  8) connected to -(0, 3)
+    @bridge-conveyor     at ( 9,  5)
+    // water: one short conduit (or router) per press
+    @liquid-source       at ( 1,  0) liquid @water
+    @conduit             at ( 1,  1) facing north
+    @liquid-source       at ( 5,  0) liquid @water
+    @liquid-router       at ( 5,  1)
+    @liquid-source       at (11,  2) liquid @water
+    @conduit             at (10,  2) facing west 
+    @liquid-source       at ( 0,  6) liquid @water
+    @conduit             at ( 1,  6) facing east 
+    @liquid-source       at (11,  6) liquid @water
+    @conduit             at (10,  6) facing west 
+    @conduit             at ( 9,  6) facing west 
+    // graphite A: the bottom row (B1, B2, three tiles of B3)
+    @bridge-conveyor     at ( 9,  1) connected to -(1, 0)
+    @bridge-conveyor     at ( 7,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 8,  1) connected to -(4, 0)
+    @bridge-conveyor     at ( 4,  1) connected to -(1, 0)
+    @bridge-conveyor     at ( 3,  1) connected to -(1, 0)
+    @bridge-conveyor     at ( 2,  1)
+    @item-void           at ( 2,  0)
+    // graphite B: the top row (T1, T2 and B3's right side)
+    @bridge-conveyor     at (10,  4) connected to +(0, 4)
+    @bridge-conveyor     at (10,  8) connected to -(3, 0)
+    @bridge-conveyor     at ( 7,  8) connected to -(3, 0)
+    @bridge-conveyor     at ( 4,  8) connected to -(1, 0)
+    @bridge-conveyor     at ( 3,  8)
+    @item-void           at ( 3,  9)
+    @power-source        at ( 0,  3) connected to +(1, -1), +(2, 2), +(4, -1), +(6, 2)
+    @power-source        at (11,  4) connected to -(4, 2)
+end

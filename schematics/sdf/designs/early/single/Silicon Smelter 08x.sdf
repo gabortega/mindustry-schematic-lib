@@ -1,0 +1,47 @@
+// @warmup 3600
+schematic
+    name = "Silicon Smelter 08x"
+
+    @silicon-smelter     at ( 1,  2)
+    @silicon-smelter     at ( 1,  4)
+    @silicon-smelter     at ( 4,  2)
+    @silicon-smelter     at ( 4,  4)
+    @silicon-smelter     at ( 7,  2)
+    @silicon-smelter     at ( 7,  4)
+    @silicon-smelter     at (10,  2)
+    @silicon-smelter     at (10,  4)
+    @item-source         at ( 3,  0) item @coal
+    @bridge-conveyor     at ( 3,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2)
+    @sorter              at ( 3,  3) item @coal
+    @sorter              at ( 3,  4) item @sand
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @item-source         at ( 3,  7) item @sand
+    @item-source         at ( 9,  0) item @coal
+    @bridge-conveyor     at ( 9,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 9,  2)
+    @sorter              at ( 9,  3) item @coal
+    @sorter              at ( 9,  4) item @sand
+    @bridge-conveyor     at ( 9,  5)
+    @bridge-conveyor     at ( 9,  6) connected to -(0, 1)
+    @item-source         at ( 9,  7) item @sand
+    @sorter              at ( 6,  3) item @coal
+    @sorter              at ( 6,  4) item @sand
+    @bridge-conveyor     at ( 6,  5)
+    @bridge-conveyor     at ( 6,  6) connected to -(0, 1)
+    @item-source         at ( 6,  7) item @sand
+    @bridge-conveyor     at ( 4,  1) connected to +(4, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(4, 0)
+    @bridge-conveyor     at (12,  1) connected to +(0, 1)
+    @bridge-conveyor     at (12,  2) connected to +(0, 3)
+    @bridge-conveyor     at (12,  5) connected to +(0, 1)
+    @bridge-conveyor     at (12,  6) connected to -(4, 0)
+    @bridge-conveyor     at ( 8,  6) connected to -(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to -(3, 0)
+    @bridge-conveyor     at ( 2,  6) connected to -(1, 0)
+    @bridge-conveyor     at ( 1,  6)
+    @item-void           at ( 0,  2)
+    @power-source        at ( 6,  0) connected to +(-5, 2), +(-5, 4), +(-2, 2), +(-2, 4), +(1, 2), +(1, 4), +(4, 2), +(4, 4)
+    @item-void           at ( 0,  6)
+end

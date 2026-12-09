@@ -1,0 +1,110 @@
+// 9 crucibles (three columns of three) and 8 pyratite mixers (two columns between them); 9:8 is the only ratio where every unit
+// can run at 100%. Unconfigured unloaders in every gap balance sand, coal, lead and pyratite between the buildings they touch
+// (ref: t-unloader-balance, t-unloader-crafter), so each input line can enter at one crucible and still reach the others.
+// Coal enters from the top, sand from the top and both sides (opposite sides; rule 9 is only a suggestion),
+// lead from the bottom; all five silicon outputs leave on the bottom.
+// @warmup 60000
+// @ticks 72000
+schematic
+    name = "Silicon Crucible 09x"
+
+    @silicon-crucible    at ( 3,  3)
+    @silicon-crucible    at ( 3,  7)
+    @silicon-crucible    at ( 3, 11)
+    @silicon-crucible    at ( 8,  3)
+    @silicon-crucible    at ( 8,  7)
+    @silicon-crucible    at ( 8, 11)
+    @silicon-crucible    at (13,  3)
+    @silicon-crucible    at (13,  7)
+    @silicon-crucible    at (13, 11)
+    @pyratite-mixer      at ( 6,  3)
+    @pyratite-mixer      at ( 6,  6)
+    @pyratite-mixer      at ( 6,  9)
+    @pyratite-mixer      at ( 6, 12)
+    @pyratite-mixer      at (11,  3)
+    @pyratite-mixer      at (11,  6)
+    @pyratite-mixer      at (11,  9)
+    @pyratite-mixer      at (11, 12)
+    @unloader            at ( 6,  5)
+    @unloader            at ( 7,  5)
+    @unloader            at (11,  5)
+    @unloader            at (12,  5)
+    @unloader            at ( 6,  8)
+    @unloader            at ( 7,  8)
+    @unloader            at (11,  8)
+    @unloader            at (12,  8)
+    @unloader            at ( 6, 11)
+    @unloader            at ( 7, 11)
+    @unloader            at (11, 11)
+    @unloader            at (12, 11)
+    // middle-row gaps: balance each middle crucible with the one above it
+    @unloader            at ( 4, 10)
+    @unloader            at ( 8, 10)
+    @unloader            at (14, 10)
+    // coal from the top into each column's middle-row gap
+    @item-source         at ( 5, 15) item @coal
+    @bridge-conveyor     at ( 5, 14) connected to -(0, 4)
+    @bridge-conveyor     at ( 5, 10)
+    @item-source         at ( 9, 15) item @coal
+    @bridge-conveyor     at ( 9, 14) connected to -(0, 4)
+    @bridge-conveyor     at ( 9, 10)
+    @item-source         at (13, 15) item @coal
+    @bridge-conveyor     at (13, 14) connected to -(0, 4)
+    @bridge-conveyor     at (13, 10)
+    // sand from the top (middle column) and from both sides (bottom and middle crucibles of the outer columns)
+    @item-source         at (10, 15) item @sand
+    @bridge-conveyor     at (10, 14) connected to -(0, 4)
+    @bridge-conveyor     at (10, 10)
+    @item-source         at ( 0,  4) item @sand
+    @bridge-conveyor     at ( 1,  4) connected to +(1, 0)
+    @bridge-conveyor     at ( 2,  4)
+    @item-source         at ( 0,  8) item @sand
+    @bridge-conveyor     at ( 1,  8) connected to +(1, 0)
+    @bridge-conveyor     at ( 2,  8)
+    @item-source         at (18,  4) item @sand
+    @bridge-conveyor     at (17,  4) connected to -(1, 0)
+    @bridge-conveyor     at (16,  4)
+    @item-source         at (18,  8) item @sand
+    @bridge-conveyor     at (17,  8) connected to -(1, 0)
+    @bridge-conveyor     at (16,  8)
+    // lead from the bottom into the bottom mixers
+    @item-source         at ( 7,  0) item @lead
+    @bridge-conveyor     at ( 7,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 7,  2)
+    @item-source         at (11,  0) item @lead
+    @bridge-conveyor     at (11,  1) connected to +(0, 1)
+    @bridge-conveyor     at (11,  2)
+    // silicon: bottom+middle pairs straight down
+    @bridge-conveyor     at ( 4,  6) connected to -(0, 4)
+    @bridge-conveyor     at ( 4,  2) connected to -(0, 1)
+    @bridge-conveyor     at ( 4,  1)
+    @item-void           at ( 4,  0)
+    @bridge-conveyor     at ( 9,  6) connected to -(0, 4)
+    @bridge-conveyor     at ( 9,  2) connected to -(0, 1)
+    @bridge-conveyor     at ( 9,  1)
+    @item-void           at ( 9,  0)
+    @bridge-conveyor     at (14,  6) connected to -(0, 4)
+    @bridge-conveyor     at (14,  2) connected to -(0, 1)
+    @bridge-conveyor     at (14,  1)
+    @item-void           at (14,  0)
+    // silicon: top-left and top-middle along the top row and down the left edge, top-right down the right edge
+    @bridge-conveyor     at ( 8, 14) connected to -(4, 0)
+    @bridge-conveyor     at ( 4, 14) connected to -(2, 0)
+    @bridge-conveyor     at ( 2, 14) connected to -(0, 4)
+    @bridge-conveyor     at ( 2, 10) connected to -(0, 4)
+    @bridge-conveyor     at ( 2,  6) connected to -(0, 4)
+    @bridge-conveyor     at ( 2,  2) connected to -(0, 1)
+    @bridge-conveyor     at ( 2,  1)
+    @item-void           at ( 2,  0)
+    @bridge-conveyor     at (14, 14) connected to +(2, 0)
+    @bridge-conveyor     at (16, 14) connected to -(0, 4)
+    @bridge-conveyor     at (16, 10) connected to -(0, 4)
+    @bridge-conveyor     at (16,  6) connected to -(0, 4)
+    @bridge-conveyor     at (16,  2) connected to -(0, 1)
+    @bridge-conveyor     at (16,  1)
+    @item-void           at (16,  0)
+    @power-source        at ( 0,  6) connected to +(3, -3), +(3, 1), +(3, 5), +(6, -3), +(6, 0)
+    @power-source        at (18,  6) connected to -(7, 3), -(7, 0), -(5, 3), +(-5, 1), +(-5, 5)
+    @power-source        at ( 7, 15) connected to -(1, 6), -(1, 3), +(1, -8), +(1, -4), +(4, -6), +(4, -3)
+    @power-source        at ( 6,  0) connected to +(2, 3)
+end

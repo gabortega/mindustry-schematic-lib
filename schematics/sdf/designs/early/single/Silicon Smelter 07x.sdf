@@ -1,0 +1,50 @@
+// @warmup 12000
+schematic
+    name = "Silicon Smelter 07x"
+
+    @silicon-smelter     at ( 0,  2)
+    @silicon-smelter     at ( 0,  4)
+    @silicon-smelter     at ( 3,  2)
+    @silicon-smelter     at ( 3,  4)
+    @silicon-smelter     at ( 6,  2)
+    @silicon-smelter     at ( 6,  4)
+    @silicon-smelter     at ( 9,  4)
+    // coal from the right through the empty bottom-right slot: its end feeds column 8 and passes the rest to column 2
+    @item-source         at (11,  2) item @coal
+    @bridge-conveyor     at (10,  2) connected to -(2, 0)
+    @bridge-conveyor     at ( 8,  2)
+    @bridge-conveyor     at ( 8,  1) connected to -(3, 0)
+    @bridge-conveyor     at ( 5,  1) connected to -(3, 0)
+    @bridge-conveyor     at ( 2,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 2,  2)
+    @sorter              at ( 2,  3) item @coal
+    @sorter              at ( 2,  4) item @sand
+    @sorter              at ( 8,  3) item @coal
+    @sorter              at ( 8,  4) item @sand
+    // sand: one line into column 2, one split by an end above the collectors into columns 5 and 8
+    @sorter              at ( 5,  3) item @coal
+    @sorter              at ( 5,  4) item @sand
+    @item-source         at ( 2,  8) item @sand
+    @bridge-conveyor     at ( 2,  7) connected to -(0, 2)
+    @bridge-conveyor     at ( 2,  5)
+    @item-source         at ( 4,  8) item @sand
+    @bridge-conveyor     at ( 4,  7) connected to +(1, 0)
+    @bridge-conveyor     at ( 5,  7)
+    @bridge-conveyor     at ( 5,  6) connected to -(0, 1)
+    @bridge-conveyor     at ( 5,  5)
+    @bridge-conveyor     at ( 6,  7) connected to +(2, 0)
+    @bridge-conveyor     at ( 8,  7) connected to -(0, 2)
+    @bridge-conveyor     at ( 8,  5)
+    // collectors
+    @bridge-conveyor     at ( 1,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 4,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 7,  6) connected to +(3, 0)
+    @bridge-conveyor     at (10,  6) connected to -(0, 3)
+    @bridge-conveyor     at (10,  3) connected to -(0, 2)
+    @bridge-conveyor     at ( 1,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 4,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 7,  1) connected to +(3, 0)
+    @bridge-conveyor     at (10,  1)
+    @item-void           at (10,  0)
+    @power-source        at ( 5,  0) connected to +(-5, 2), +(-5, 4), +(-2, 2), +(-2, 4), +(1, 2), +(1, 4), +(4, 4)
+end

@@ -1,0 +1,34 @@
+// A source decompiled by Mindcode (generator --dump): the stored schematic is kept as provided, and this source rebuilds it up
+// to configs that act the same (bridge ends: no link, a link to itself or an invalid one; rotations of blocks that don't rotate).
+schematic
+    name = "Airblast Drill 04x (copper-lead patch)"
+
+    @blast-drill         at ( 3,  6)
+    @blast-drill         at ( 7,  4)
+    @water-extractor     at ( 3,  4)
+    @water-extractor     at ( 5,  4)
+    @titanium-conveyor   at ( 7,  8) facing east 
+    @titanium-conveyor   at ( 8,  8) facing east 
+    @titanium-conveyor   at ( 9,  8) facing east 
+    @titanium-conveyor   at (10,  8) facing east 
+    @water-extractor     at (11,  4)
+    @blast-drill         at (14,  1)
+    @blast-drill         at (18,  1)
+    @water-extractor     at (14,  5)
+    @water-extractor     at (16,  5)
+    @water-extractor     at (19,  5)
+    @titanium-conveyor   at (18,  5) facing north
+    @titanium-conveyor   at (18,  6) facing north
+    @titanium-conveyor   at (18,  7) facing west 
+    @titanium-conveyor   at (17,  7) facing west 
+    @titanium-conveyor   at (16,  7) facing west 
+    @titanium-conveyor   at (15,  7) facing west 
+    @titanium-conveyor   at (14,  7) facing west 
+    @titanium-conveyor   at (13,  1) facing north
+    @titanium-conveyor   at (13,  2) facing north
+    @titanium-conveyor   at (13,  3) facing north
+    @titanium-conveyor   at (13,  4) facing north
+    @titanium-conveyor   at (13,  5) facing north
+    @mass-driver         at (11,  6)
+    @power-node-large    at (11,  9) connected to -(8, 5), -(8, 3), -(6, 5), -(4, 5), -(0, 5), -(0, 3), +(3, -8), +(3, -4), +(5, -4), +(7, -8), +(8, -4)
+end

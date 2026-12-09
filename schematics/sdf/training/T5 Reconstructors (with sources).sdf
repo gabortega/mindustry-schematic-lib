@@ -1,0 +1,200 @@
+// A source decompiled by Mindcode (generator --dump): the stored schematic is kept as provided, and this source rebuilds it up
+// to configs that act the same (bridge ends: no link, a link to itself or an invalid one; rotations of blocks that don't rotate).
+schematic
+    name = "T5 Reconstructors (with sources)"
+
+    @payload-source      at ( 1,  5) facing east  unit @dagger
+    @rtg-generator       at ( 6,  1)
+    @mass-driver         at ( 6,  3) connected to +(-6, 16)
+    @payload-conveyor    at ( 6,  6) facing east 
+    @rtg-generator       at ( 8,  1)
+    @phase-conveyor      at ( 9,  3) connected to +(0, 2)
+    @battery             at ( 9,  4)
+    @phase-conveyor      at ( 9,  5)    // an end: stored linked to the inverted-sorter at (11, 5), a link the game treats as invalid
+    @additive-reconstructor at ( 9,  6) facing north
+    @multiplicative-reconstructor at ( 9,  9) facing north
+    @exponential-reconstructor at ( 9, 14) facing east 
+    @unloader            at (10,  1) item @phase-fabric
+    @rtg-generator       at (10,  2)
+    @incinerator         at (10,  4)
+    @overflow-gate       at (10,  5)
+    @unloader            at (11,  1) item @phase-fabric
+    @battery             at (11,  4)
+    @inverted-sorter     at (11,  5)
+    @conveyor            at (12,  1) facing north
+    @rtg-generator       at (12,  2)
+unloader2:
+    @unloader            at (12,  4) item @sand
+vault1:
+    @vault               at (12,  5)
+    @unloader            at (12,  8)
+    @phase-conveyor      at (13,  1) connected to +(2, 0)
+    @phase-conveyor      at (13,  4) connected to -(0, 3)
+    @micro-processor     at (13,  8) processor
+        links
+            container1 as container1
+            vault1 as vault1
+            unloader1 as unloader1
+            unloader2 as unloader2
+        end
+        mlog = mlog-0
+    end
+    @battery             at (14,  1)
+    @battery             at (14,  2)
+    @power-node          at (14,  3) connected to +(2, 1), +(3, -2), +(5, -1), +(5, 1), +(6, -1)
+unloader1:
+    @unloader            at (14,  4) item @sand
+    @unloader            at (14,  8) item @phase-fabric
+    @rtg-generator       at (14,  9)
+    @power-node          at (14, 11) connected to -(5, 5), +(-5, 3), +(1, -5), +(1, 1), +(2, -7), +(5, -3), +(5, 1), +(6, -1)
+    @bridge-conduit      at (14, 12)    // an end: stored linked to the exponential-reconstructor at (9, 14), a link the game treats as invalid
+    @liquid-router       at (14, 13)
+    @phase-conveyor      at (15,  1) connected to +(0, 11)
+    @cryofluid-mixer     at (15,  2)
+    @bridge-conduit      at (15,  4) connected to +(0, 4)
+    @unloader            at (15,  5)
+    @cryofluid-mixer     at (15,  6)
+    @bridge-conduit      at (15,  8) connected to +(3, 0)
+    @unloader            at (15, 11) item @phase-fabric
+    @phase-conveyor      at (15, 12)
+    @unloader            at (15, 13)
+    @payload-void        at (15, 23)
+    @cryofluid-mixer     at (16,  4)
+    @cryofluid-mixer     at (16,  8)
+    @overdrive-projector at (16, 10)
+container1:
+    @container           at (16, 12)
+    @payload-conveyor    at (16, 14) facing east 
+    @payload-router      at (16, 17) facing east 
+    @payload-conveyor    at (16, 20) facing north
+    @power-source        at (17,  1) connected to +(-3, 2)
+    @liquid-router       at (17,  2)
+    @unloader            at (17,  3)
+    @liquid-router       at (17,  6)
+    @unloader            at (17,  7)
+    @liquid-source       at (18,  1) liquid @water
+    @liquid-router       at (18,  2)
+    @liquid-router       at (18,  3)
+    @bridge-conduit      at (18,  4) connected to +(0, 2)
+    @unloader            at (18,  5)
+    @bridge-conduit      at (18,  6)
+    @bridge-conduit      at (18,  7) connected to +(0, 2)
+    @bridge-conduit      at (18,  8) connected to +(0, 3)
+    @bridge-conduit      at (18,  9)
+    @liquid-router       at (18, 10)
+    @bridge-conduit      at (18, 11)
+    @bridge-conduit      at (18, 12) connected to -(4, 0)
+    @unloader            at (18, 13)
+    @phase-conduit       at (19,  2) connected to +(6, 0)
+    @liquid-router       at (19,  3)
+    @cryofluid-mixer     at (19,  4)
+    @liquid-router       at (19,  6)
+    @unloader            at (19,  7)
+    @cryofluid-mixer     at (19,  8)
+    @plated-conduit      at (19, 10) facing east 
+    @liquid-router       at (19, 11)
+    @tetrative-reconstructor at (19, 12) facing north
+    @cryofluid-mixer     at (20,  2)
+    @cryofluid-mixer     at (20,  6)
+    @cryofluid-mixer     at (20, 10)
+    @bridge-conduit      at (21,  4) connected to +(0, 4)
+    @unloader            at (21,  5)
+    @bridge-conduit      at (21,  8) connected to -(3, 0)
+    @unloader            at (21,  9)
+    @payload-void        at (21, 21)
+    @bridge-conduit      at (22,  2) connected to +(0, 4)
+    @unloader            at (22,  3)
+    @cryofluid-mixer     at (22,  4)
+    @bridge-conduit      at (22,  6) connected to +(0, 4)
+    @unloader            at (22,  7)
+    @cryofluid-mixer     at (22,  8)
+    @bridge-conduit      at (22, 10) connected to +(3, 0)
+    @unloader            at (22, 11)
+    @cryofluid-mixer     at (23,  2)
+    @cryofluid-mixer     at (23,  6)
+    @cryofluid-mixer     at (23, 10)
+    @liquid-router       at (24,  4)
+    @unloader            at (24,  5)
+    @liquid-router       at (24,  8)
+    @unloader            at (24,  9)
+    @phase-conduit       at (25,  2)
+    @liquid-router       at (25,  3)
+    @liquid-router       at (25,  4)
+    @bridge-conduit      at (25,  5) connected to +(0, 3)
+    @unloader            at (25,  6)
+    @power-node          at (25,  7) connected to -(5, 1), -(3, 3), +(-3, 1), -(2, 5), +(-2, 3), -(0, 5), +(1, -5), +(2, -3), +(2, 1), +(3, 4)
+    @bridge-conduit      at (25,  8)
+    @bridge-conduit      at (25,  9) connected to +(0, 2)
+    @bridge-conduit      at (25, 10) connected to +(3, 0)
+    @bridge-conduit      at (25, 11)
+    @cryofluid-mixer     at (26,  2)
+    @liquid-router       at (26,  4)
+    @unloader            at (26,  5)
+    @cryofluid-mixer     at (26,  6)
+    @liquid-router       at (26,  8)
+    @unloader            at (26,  9)
+    @cryofluid-mixer     at (26, 10)
+    @cryofluid-mixer     at (27,  4)
+    @cryofluid-mixer     at (27,  8)
+    @bridge-conduit      at (28,  2) connected to +(0, 4)
+    @unloader            at (28,  3)
+    @bridge-conduit      at (28,  6) connected to +(0, 4)
+    @unloader            at (28,  7)
+    @bridge-conduit      at (28, 10) connected to +(0, 2)
+    @power-node          at (28, 11) connected to +(-9, 1), -(3, 4)
+    @bridge-conduit      at (28, 12)
+    @mass-driver         at ( 2,  1) connected to +(4, 2)
+    @power-source        at ( 0,  2) connected to +(2, -1)
+    @item-source         at ( 1,  1) item @titanium
+    @item-source         at ( 1,  2) item @silicon
+    @item-source         at ( 1,  3) item @plastanium
+    @item-source         at ( 2,  4) item @titanium
+    @item-source         at ( 3,  4) item @silicon
+    @item-source         at ( 4,  4) item @plastanium
+    @item-source         at ( 2,  0) item @titanium
+    @item-source         at ( 3,  0) item @surge-alloy
+    @item-source         at ( 4,  0) item @phase-fabric
+    @item-source         at ( 5,  1) item @graphite
+    @item-source         at ( 5,  2) item @metaglass
+end
+
+mlog-0 = """
+    control config unloader1 @sand 0 0 0
+    control config unloader2 @sand 0 0 0
+    sensor cont container1 @silicon
+    jump 9 greaterThan cont 200
+    sensor vaul vault1 @silicon
+    jump 9 lessThan vaul 50
+    control config unloader1 @silicon 0 0 0
+    control config unloader2 @silicon 0 0 0
+    wait 1
+    sensor cont container1 @plastanium
+    jump 16 greaterThan cont 200
+    sensor vaul vault1 @plastanium
+    jump 16 lessThan vaul 50
+    control config unloader1 @plastanium 0 0 0
+    control config unloader2 @plastanium 0 0 0
+    wait 1
+    sensor cont container1 @titanium
+    jump 23 greaterThan cont 200
+    sensor vaul vault1 @titanium
+    jump 23 lessThan vaul 50
+    control config unloader1 @titanium 0 0 0
+    control config unloader2 @titanium 0 0 0
+    wait 1
+    sensor cont container1 @surge-alloy
+    jump 30 greaterThan cont 200
+    sensor vaul vault1 @surge-alloy
+    jump 30 lessThan vaul 50
+    control config unloader1 @surge-alloy 0 0 0
+    control config unloader2 @surge-alloy 0 0 0
+    wait 1
+    sensor cont container1 @phase-fabric
+    jump 37 greaterThan cont 200
+    sensor vaul vault1 @phase-fabric
+    jump 37 lessThan vaul 50
+    control config unloader1 @phase-fabric 0 0 0
+    control config unloader2 @phase-fabric 0 0 0
+    wait 1
+    end
+    """

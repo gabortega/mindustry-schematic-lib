@@ -1,0 +1,45 @@
+// as many smelters as 1 coal and 2 sand lines feed (95% each): "Silicon Smelter 06x" plus a seventh smelter on the right, fed
+// by two unloaders from its neighbours (ref: t-unloader-balance). All silicon leaves through one void on the right.
+// @warmup 12000
+// @ticks 36000
+schematic
+    name = "Silicon Smelter 07x"
+
+    @silicon-smelter     at ( 1,  2)
+    @silicon-smelter     at ( 1,  4)
+    @silicon-smelter     at ( 4,  2)
+    @silicon-smelter     at ( 4,  4)
+    @silicon-smelter     at ( 7,  2)
+    @silicon-smelter     at ( 7,  4)
+    @item-source         at ( 3,  0) item @coal
+    @bridge-conveyor     at ( 3,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2)
+    @sorter              at ( 3,  3) item @coal
+    @sorter              at ( 3,  4) item @sand
+    @bridge-conveyor     at ( 3,  5)
+    @bridge-conveyor     at ( 3,  6) connected to -(0, 1)
+    @item-source         at ( 3,  7) item @sand
+    @item-source         at ( 6,  0) item @sand
+    @bridge-conveyor     at ( 6,  1) connected to +(0, 1)
+    @bridge-conveyor     at ( 6,  2)
+    @sorter              at ( 6,  3) item @sand
+    @sorter              at ( 6,  4) item @coal
+    @unloader            at ( 6,  5)
+    @silicon-smelter     at (10,  3)
+    @unloader            at ( 9,  3)
+    @unloader            at ( 9,  4)
+    // collectors: both rows and the seventh smelter meet at an end in the empty tile above it, so no column is spent on them
+    @bridge-conveyor     at ( 2,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  1) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(3, 0)
+    @bridge-conveyor     at (11,  1) connected to +(0, 4)
+    @bridge-conveyor     at ( 2,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 5,  6) connected to +(3, 0)
+    @bridge-conveyor     at ( 8,  6) connected to +(3, 0)
+    @bridge-conveyor     at (11,  6) connected to -(0, 1)
+    @bridge-conveyor     at (10,  5) connected to +(1, 0)
+    @bridge-conveyor     at (11,  5)
+    @item-void           at (12,  5)
+    @power-source        at ( 0,  3) connected to +(1, -1), +(1, 1), +(4, -1), +(4, 1)
+    @power-source        at (12,  3) connected to -(5, 1), +(-5, 1), -(2, 0)
+end

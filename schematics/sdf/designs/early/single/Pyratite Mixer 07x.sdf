@@ -1,0 +1,89 @@
+// seven mixers on one lead, one sand and one coal line (10.5/s of each 11.05/s bridge line for lead and sand)
+// sorter columns at x = 0, 3, 6, 9: lead (0, 6) and sand (3, 9) from below, coal from above; the seventh mixer sits beside
+// column 9's two sorters (sand and coal sideways) and takes lead from an end below it
+// @warmup 60000
+// @ticks 36000
+schematic
+    name = "Pyratite Mixer 07x"
+
+    @pyratite-mixer      at ( 1,  3)
+    @pyratite-mixer      at ( 1,  5)
+    @pyratite-mixer      at ( 4,  3)
+    @pyratite-mixer      at ( 4,  5)
+    @pyratite-mixer      at ( 7,  3)
+    @pyratite-mixer      at ( 7,  5)
+    @pyratite-mixer      at (10,  4)
+    // sorter columns: bottom item from below, coal from above
+    @bridge-conveyor     at ( 0,  3)
+    @sorter              at ( 0,  4) item @lead
+    @sorter              at ( 0,  5) item @coal
+    @bridge-conveyor     at ( 0,  6)
+    @bridge-conveyor     at ( 3,  3)
+    @sorter              at ( 3,  4) item @sand
+    @sorter              at ( 3,  5) item @coal
+    @bridge-conveyor     at ( 3,  6)
+    @bridge-conveyor     at ( 6,  3)
+    @sorter              at ( 6,  4) item @lead
+    @sorter              at ( 6,  5) item @coal
+    @bridge-conveyor     at ( 6,  6)
+    @bridge-conveyor     at ( 9,  3)
+    @sorter              at ( 9,  4) item @sand
+    @sorter              at ( 9,  5) item @coal
+    @bridge-conveyor     at ( 9,  6)
+    @bridge-conveyor     at ( 0,  2) connected to +(0, 1)
+    @bridge-conveyor     at ( 3,  2) connected to +(0, 1)
+    @bridge-conveyor     at ( 6,  2) connected to +(0, 1)
+    @bridge-conveyor     at ( 9,  2) connected to +(0, 1)
+    @bridge-conveyor     at (11,  2) connected to +(0, 1)
+    @bridge-conveyor     at (11,  3)
+    // lead from the bottom right: ends at 11, 6 and 0
+    @item-source         at (12,  0) item @lead
+    @bridge-conveyor     at (12,  1) connected to -(1, 0)
+    @bridge-conveyor     at (11,  1)
+    @bridge-conveyor     at (10,  1) connected to -(4, 0)
+    @bridge-conveyor     at ( 6,  1)
+    @bridge-conveyor     at ( 5,  1) connected to -(4, 0)
+    @bridge-conveyor     at ( 1,  1) connected to -(1, 0)
+    @bridge-conveyor     at ( 0,  1)
+    // sand from the bottom left: ends at 3 and 9
+    @item-source         at ( 2,  0) item @sand
+    @bridge-conveyor     at ( 2,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 3,  1)
+    @bridge-conveyor     at ( 4,  1) connected to +(4, 0)
+    @bridge-conveyor     at ( 8,  1) connected to +(1, 0)
+    @bridge-conveyor     at ( 9,  1)
+    // coal from the top right: ends at 9, 6, 3 and 0 drop into the column tops
+    @item-source         at (11,  9) item @coal
+    @bridge-conveyor     at (11,  8) connected to -(2, 0)
+    @bridge-conveyor     at ( 9,  8)
+    @bridge-conveyor     at ( 8,  8) connected to -(2, 0)
+    @bridge-conveyor     at ( 6,  8)
+    @bridge-conveyor     at ( 5,  8) connected to -(2, 0)
+    @bridge-conveyor     at ( 3,  8)
+    @bridge-conveyor     at ( 2,  8) connected to -(2, 0)
+    @bridge-conveyor     at ( 0,  8)
+    @bridge-conveyor     at ( 0,  7) connected to -(0, 1)
+    @bridge-conveyor     at ( 3,  7) connected to -(0, 1)
+    @bridge-conveyor     at ( 6,  7) connected to -(0, 1)
+    @bridge-conveyor     at ( 9,  7) connected to -(0, 1)
+    // collectors: bottom row up the right edge (over the seventh mixer's side), top row, both into one end
+    @bridge-conveyor     at ( 1,  2) connected to +(1, 0)
+    @bridge-conveyor     at ( 2,  2) connected to +(2, 0)
+    @bridge-conveyor     at ( 4,  2) connected to +(1, 0)
+    @bridge-conveyor     at ( 5,  2) connected to +(2, 0)
+    @bridge-conveyor     at ( 7,  2) connected to +(1, 0)
+    @bridge-conveyor     at ( 8,  2) connected to +(4, 0)
+    @bridge-conveyor     at (12,  2) connected to +(0, 2)
+    @bridge-conveyor     at (12,  4) connected to +(0, 3)
+    @bridge-conveyor     at ( 1,  7) connected to +(1, 0)
+    @bridge-conveyor     at ( 2,  7) connected to +(2, 0)
+    @bridge-conveyor     at ( 4,  7) connected to +(1, 0)
+    @bridge-conveyor     at ( 5,  7) connected to +(2, 0)
+    @bridge-conveyor     at ( 7,  7) connected to +(1, 0)
+    @bridge-conveyor     at ( 8,  7) connected to +(3, 0)
+    @bridge-conveyor     at (11,  7) connected to +(1, 0)
+    @bridge-conveyor     at (12,  7)
+    @item-void           at (13,  7)
+    @power-source        at ( 6,  0) connected to (1, 3), (4, 3), (7, 3), (10, 4)
+    @power-source        at ( 4,  9) connected to (1, 5), (4, 5), (7, 5)
+end
