@@ -1,3 +1,4 @@
+// Original author: danik.505
 // @warmup 3600
 schematic
     name = "Graphite Press 06x"

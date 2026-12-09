@@ -1,3 +1,4 @@
+// Original author: Tom (thanks!)
 // A source decompiled by Mindcode (generator --dump): the stored schematic is kept as provided, and this source rebuilds it up
 // to configs that act the same (bridge ends: no link, a link to itself or an invalid one; rotations of blocks that don't rotate).
 // Its processors link conveyor2 without a conveyor1, as the game allows: Mindcode needs allow-link-gaps for that.

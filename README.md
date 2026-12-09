@@ -53,6 +53,19 @@ java -jar <SchemBench>/generator/build/libs/schematic-generator.jar \
 The generator simulates the design and writes the `.msch` (with its description and tags) and the PNG. Never edit a
 `.msch` by hand: change the `.sdf` and regenerate.
 
+## Contributing
+
+Contributions go through feature branches and pull requests into `main`; see `CONTRIBUTING.md`. Two things to know
+before uploading anything:
+
+- **Only upload schematics you made yourself, or that you have the author's explicit permission to upload.** Other
+  people's schematics (from the Workshop, Discord, schematic sites, videos, servers or anywhere else), including
+  recreations or tweaked copies of them, are not accepted without that permission, and are removed if found.
+- **Credit the original author** of a schematic you didn't make: `// Original author: <name>` as the first line of its
+  `.sdf`, and in the pull request.
+- **Everything here is public under the MIT license.** A schematic uploaded here may be used by anyone for any purpose,
+  including **training AI models**, other projects and datasets, and commercial use, and copies outlive its removal.
+
 ## License
 
-MIT, see `LICENSE`.
+MIT, see `LICENSE`. Contributions are accepted under the same license (`CONTRIBUTING.md`).

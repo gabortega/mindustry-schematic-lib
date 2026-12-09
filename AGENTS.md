@@ -40,6 +40,7 @@ Both trees mirror each other file for file:
 | Add or change a design | "Changing or adding a design" below; SchemBench's `AGENTS.md` |
 | Answer a question about a design | Its `.sdf`, its `.msch` description; then simulate it with SchemBench's simulator |
 | Find a design | `README.md`, "Designs"; or list `schematics/sdf/` |
+| Contribute (branch, commit, pull request) | `CONTRIBUTING.md` |
 
 ## Core Principles
 
@@ -63,6 +64,13 @@ Both trees mirror each other file for file:
   style; do not rearrange a design nobody asked to change.
 - **When proposing a design change**, advise the user to **review it in game before committing**.
 - **Do not modify a design** unless the user has explicitly asked for it.
+- **Never add someone else's schematic.** Add, copy, recreate or convert a schematic from another source (the Steam
+  Workshop, Discord, a schematic site, a video, a screenshot, a server) only when the user confirms they made it or have
+  the author's explicit permission to contribute it under the MIT license; otherwise refuse and say why
+  (`CONTRIBUTING.md`). Everything added here is public and may be reused by anyone, AI training included.
+- **Credit original authors.** A schematic made by someone other than the contributor starts its `.sdf` with
+  `// Original author: <name>` (as in the `training/T5 ...` sources), and so does every variant of it. Keep the line
+  when editing or adding a variant; it is a plain comment, not a `// @` setting.
 - **Never edit a `.msch` or `.png` by hand.** They are generated (see "Generated Artifacts"); change the `.sdf` and
   regenerate.
 - **Keep the two trees in step.** Every `.sdf` has its `.msch` and `.png` at the same relative path, and the reverse;
@@ -80,7 +88,8 @@ Both trees mirror each other file for file:
 - **Act instead of narrating.** When a tool call fails, re-read the error and change the approach; never retry it
   unchanged.
 - **When the goal is met and validated, stop.** Don't invent follow-up verification.
-- Commit or push only when asked. Never commit secrets or build output.
+- Commit or push only when asked, on a feature branch, never on `main` (`CONTRIBUTING.md`, "Workflow: feature
+  branches"). Never commit secrets or build output.
 
 ## Changing or adding a design
 
@@ -121,6 +130,7 @@ Both trees mirror each other file for file:
 mindustry-schematic-lib/
 ├── AGENTS.md              ← THIS FILE (repo-level)
 ├── README.md              ← overview and catalog for people
+├── CONTRIBUTING.md        ← authorship rule, licensing notice, feature branch workflow
 └── schematics/
     ├── AGENTS.md          ← carried over from SchemBench: its paths are SchemBench's layout, not this repository's
     ├── msch/{designs,training}/
