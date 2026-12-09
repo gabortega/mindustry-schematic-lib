@@ -1,6 +1,6 @@
 // as many kilns as 2 lead and 2 sand lines feed at full speed (11 reached only 96%): two "Kiln 04x" cells (four kilns around one
-// sorter column, each with its own lead and sand line) with two kilns stacked between them, fed by unloaders from both cells
-// (ref: t-unloader-balance). The bottom-right kiln also feeds the top line from its side, so the outputs run 9 (left) and 11 (right).
+// sorter column, each with its own lead and sand line) with two kilns stacked between them, fed by unloaders from both cells.
+// The bottom-right kiln also feeds the top line from its side, so the outputs run 9 (left) and 11 (right).
 // 15x6 is longer than 2:1, but every layout within 2:1 needed far more area (9x13 = 117); the ratio is a strong suggestion.
 // @warmup 12000
 // @ticks 36000

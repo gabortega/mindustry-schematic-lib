@@ -12,8 +12,8 @@ liquids, power) are measured on the game's own code, not computed by hand.
 
 | Directory | What it is |
 |---|---|
-| `schematics/msch/` | The schematics to import in game: each `.msch` next to its `.png` preview. |
-| `schematics/sdf/` | The Schemacode source of each schematic, at the same path with the `.sdf` extension. |
+| `msch/` | The schematics to import in game: each `.msch` next to its `.png` preview. |
+| `sdf/` | The Schemacode source of each schematic, at the same path with the `.sdf` extension. |
 
 Both trees share one layout:
 
@@ -46,8 +46,8 @@ when placing a design.
 **Rebuilding a schematic** from its source needs SchemBench's generator (see its README for the build):
 
 ```bash
-java -jar <SchemBench>/generator/build/libs/schematic-generator.jar \
-  "schematics/sdf/designs/early/single/Kiln 04x.sdf" --out schematics/msch/designs/early/single/
+java -jar schematic-generator.jar \
+  "sdf/designs/early/single/Kiln 04x.sdf" --out msch/designs/early/single/
 ```
 
 The generator simulates the design and writes the `.msch` (with its description and tags) and the PNG. Never edit a

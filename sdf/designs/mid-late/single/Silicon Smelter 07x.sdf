@@ -1,5 +1,5 @@
 // as many smelters as 1 coal and 2 sand lines feed (95% each): "Silicon Smelter 06x" plus a seventh smelter on the right, fed
-// by two unloaders from its neighbours (ref: t-unloader-balance). All silicon leaves through one void on the right.
+// by two unloaders from its neighbours. All silicon leaves through one void on the right.
 // @warmup 12000
 // @ticks 36000
 schematic

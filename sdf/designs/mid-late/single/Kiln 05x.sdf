@@ -1,5 +1,5 @@
 // as many kilns as 1 lead and 1 sand line feed: the "Kiln 04x" cell (four kilns around one sorter column) plus a fifth kiln on
-// its right, fed by two unloaders that balance lead and sand from the two kilns beside them (ref: t-unloader-balance).
+// its right, fed by two unloaders that balance lead and sand from the two kilns beside them.
 // Sand from the bottom, lead from the top; all metaglass leaves through one void on the right, beside the fifth kiln.
 // @warmup 12000
 // @ticks 36000

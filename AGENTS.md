@@ -19,8 +19,8 @@ from memory.
 
 ### Layout
 
-- **`schematics/msch/`** — the schematics: each `<name>.msch` next to its `<name>.png`.
-- **`schematics/sdf/`** — the sources: each `<name>.sdf` at the same relative path as its `.msch`.
+- **`msch/`** — the schematics: each `<name>.msch` next to its `<name>.png`.
+- **`sdf/`** — the sources: each `<name>.sdf` at the same relative path as its `.msch`.
 
 Both trees mirror each other file for file:
 
@@ -37,16 +37,16 @@ Both trees mirror each other file for file:
 
 | Task | Read |
 |---|---|
-| Add or change a design | "Changing or adding a design" below; SchemBench's `AGENTS.md` |
+| Add or change a design | "Changing or adding a design" below; `sdf/AGENTS.md` |
 | Answer a question about a design | Its `.sdf`, its `.msch` description; then simulate it with SchemBench's simulator |
-| Find a design | `README.md`, "Designs"; or list `schematics/sdf/` |
+| Find a design | `README.md`, "Designs"; or list `sdf/` |
 | Contribute (branch, commit, pull request) | `CONTRIBUTING.md` |
 
 ## Core Principles
 
 1. **Start from a simulation run** for any number, rule or behaviour, not from memory or outside sources.
 2. **Trace every unexpected result to the source of truth before explaining it.** The source of truth is the code that
-   decides the behaviour: the Mindustry source (`deps/Mindustry/core/src/mindustry/` in SchemBench), or SchemBench's
+   decides the behaviour: the Mindustry source (`core/src/mindustry/`), or the
    generator and simulator. Read it, cite the file and the member, then decide which of these it is:
     - the behaviour is real: change the design or the expectation;
     - the tool is wrong: report it in SchemBench, with the design that shows it;
@@ -93,27 +93,24 @@ Both trees mirror each other file for file:
 
 ## Changing or adding a design
 
-1. Edit or add the source: `schematics/sdf/designs/<tier>/<category>/<name>.sdf`, or `schematics/sdf/training/<name>.sdf`
+1. Edit or add the source: `sdf/designs/<tier>/<category>/<name>.sdf`, or `sdf/training/<name>.sdf`
    for a design usable on one map only. Generator settings go in the `// @` comment lines.
-2. Generate it with SchemBench's generator (build: SchemBench `README.md`):
+2. Generate it with SchemBench's generator, `schematic-generator.jar` (how to build it: SchemBench's `README.md`):
 
    ```bash
-   java -jar <SchemBench>/generator/build/libs/schematic-generator.jar \
-     "schematics/sdf/designs/<tier>/<category>/<name>.sdf" --out "schematics/msch/designs/<tier>/<category>/"
+   java -jar schematic-generator.jar \
+     "sdf/designs/<tier>/<category>/<name>.sdf" --out "msch/designs/<tier>/<category>/"
    ```
 
    It writes the `.msch` (description and tags) and the `.png`, and prints a summary with any issues.
 3. Check the summary: no issues, and the tier matches the folder.
-4. SchemBench's tests read the designs from `schematics/msch/` and `schematics/sdf/` under its root (its
-   `generator/build.gradle`: `schematics.root`, `sources.root`), the layout of this repository. Run them against the
-   changed design: SchemBench `AGENTS.md`, "How to Build & Run".
 
 ## Generated Artifacts
 
 | Generated file(s) | Produced by | From |
 |---|---|---|
-| `schematics/msch/**/<name>.msch` | SchemBench generator | `schematics/sdf/**/<name>.sdf` |
-| `schematics/msch/**/<name>.png` | SchemBench generator | `schematics/sdf/**/<name>.sdf` |
+| `msch/**/<name>.msch` | SchemBench generator | `sdf/**/<name>.sdf` |
+| `msch/**/<name>.png` | SchemBench generator | `sdf/**/<name>.sdf` |
 
 ## Software Requirements
 
@@ -131,8 +128,10 @@ mindustry-schematic-lib/
 ├── AGENTS.md              ← THIS FILE (repo-level)
 ├── README.md              ← overview and catalog for people
 ├── CONTRIBUTING.md        ← authorship rule, licensing notice, feature branch workflow
-└── schematics/
-    ├── AGENTS.md          ← carried over from SchemBench: its paths are SchemBench's layout, not this repository's
-    ├── msch/{designs,training}/
-    └── sdf/{designs,training}/
+├── msch/
+│   ├── AGENTS.md          ← compiled schematics: layout, descriptions, design notes
+│   └── {designs,training}/
+└── sdf/
+    ├── AGENTS.md          ← Schemacode sources: layout, generator settings
+    └── {designs,training}/
 ```

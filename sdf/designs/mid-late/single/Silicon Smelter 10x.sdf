@@ -1,7 +1,7 @@
 // as many smelters as 2 coal and 3 sand lines feed at full speed (11 reached only 96%): five smelter columns with four input
 // columns: sorter (coal + sand), unloaders, sorter (coal + sand), sand-only with an unloader on top. The unloader columns hand
 // coal and sand across, so each line enters at one column. Outputs: the bottom-left smelters left (4.5/s), the rest right
-// (10.5/s). 15x6 is longer than 2:1; the ratio is a strong suggestion (rule 8).
+// (10.5/s). 15x6 is longer than 2:1; that ratio is preferred, not required.
 // @warmup 30000
 // @ticks 36000
 schematic

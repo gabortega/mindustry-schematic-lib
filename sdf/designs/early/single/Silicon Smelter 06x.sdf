@@ -1,5 +1,5 @@
 // six smelters in 3 columns with two shared center columns, sand from above; the 9 coal/s fit one line, split into both
-// columns by a bridge end below the design (references/mindustry-transportation-guide.md, "Design lessons: bridge lines and bridge ends": split a line with bridge ends, not a sorter next to the source).
+// columns by a bridge end below the design (a sorter next to the source would split it into two lines).
 // All silicon leaves through one output joined down the right side.
 // @warmup 12000
 schematic

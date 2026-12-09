@@ -1,6 +1,6 @@
 // six smelters in three columns: a sorter column (coal from below, sand from above) on the left, a sand-only column on the right
-// (sand from below, passed up by two sorters) with an unloader on top that hands coal across to the right column (ref:
-// t-unloader-balance). One coal and two sand lines; all silicon leaves through one void on the right.
+// (sand from below, passed up by two sorters) with an unloader on top that hands coal across to the right column.
+// One coal and two sand lines; all silicon leaves through one void on the right.
 // @warmup 12000
 // @ticks 36000
 schematic

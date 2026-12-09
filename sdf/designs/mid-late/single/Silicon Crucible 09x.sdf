@@ -1,7 +1,7 @@
 // 9 crucibles (three columns of three) and 8 pyratite mixers (two columns between them); 9:8 is the only ratio where every unit
 // can run at 100%. Unconfigured unloaders in every gap balance sand, coal, lead and pyratite between the buildings they touch
-// (ref: t-unloader-balance, t-unloader-crafter), so each input line can enter at one crucible and still reach the others.
-// Coal enters from the top, sand from the top and both sides (opposite sides; rule 9 is only a suggestion),
+// so each input line can enter at one crucible and still reach the others.
+// Coal enters from the top, sand from the top and both sides (opposite sides),
 // lead from the bottom; all five silicon outputs leave on the bottom.
 // @warmup 60000
 // @ticks 72000
